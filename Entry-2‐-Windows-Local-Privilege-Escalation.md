@@ -42,8 +42,8 @@
 
 ### Steps:
 
-1. **Open an non-elevated Powershell prompt which is your “champuser” account**
-* Run Powershell as an Administrator
+1. **Open a **non-elevated** Powershell prompt which is your “champuser” account**
+* Run Powershell
 2. **Download the WinPEAS PowerShell script from the official GitHub repository**
 * The PowerShell version lives at **winPEAS/winPEASps1/winPEAS.ps1**. 
 * Make a folder (directory), change into said folder, and pull the raw file:
