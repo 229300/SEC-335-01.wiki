@@ -42,16 +42,28 @@
 
 ### Steps:
 
-1. Open an non-elevated Powershell prompt which is your “champuser” account
+1. **Open an non-elevated Powershell prompt which is your “champuser” account**
 * Run Powershell as an Administrator
-2. Download the WinPEAS PowerShell script from the official GitHub repository
+2. **Download the WinPEAS PowerShell script from the official GitHub repository**
 * The PowerShell version lives at winPEAS/winPEASps1/winPEAS.ps1. 
-* Make a folder and pull the raw file
+* Make a folder (directory), change into said folder, and pull the raw file:
+````
 mkdir $HOME\winpeas -Force; cd $HOME\winpeas
+````
+
+* Looks like:
+<img width="676" height="244" alt="image" src="https://github.com/user-attachments/assets/ee026734-0c48-4862-88ce-224b8f4f7c53" />
+
+* Command to Pull the Raw file:
+````
 curl.exe -L -o winPEAS.ps1 https://raw.githubusercontent.com/peass-ng/PEASS-ng/master/winPEAS/winPEASps1/winPEAS.ps1
-3. Change to the directory of the WinPeas Powershell script file.
-4. Verify the file hash before execution
-5. Set the PowerShell execution policy so it bypasses the Current User. Do not enable global “Unrestricted” policies. Using “Bypass” is a technique used by threat actors to run scripts quickly.
-6. Perform the step above before running the script below.
-7. Run WinPEAS and capture the output
+````
+
+* Looks like:
+
+3. **Change to the directory of the WinPeas Powershell script file.**
+4. **Verify the file hash before execution**
+5. **Set the PowerShell execution policy so it bypasses the Current User. Do not enable global “Unrestricted” policies. Using “Bypass” is a technique used by threat actors to run scripts quickly.**
+6. **Perform the step above before running the script below.**
+7. **Run WinPEAS and capture the output**
 
