@@ -45,3 +45,7 @@ Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope CurrentUser -Force
 
 **Funny text during test:**
 <img width="1190" height="783" alt="image" src="https://github.com/user-attachments/assets/6ea793df-1188-4c3c-99b1-7b529c6251e5" />
+
+
+Image of test start: 
+<img width="1418" height="1608" alt="image" src="https://github.com/user-attachments/assets/1489b968-4ba1-46dc-8b57-2526eebde0ad" />
