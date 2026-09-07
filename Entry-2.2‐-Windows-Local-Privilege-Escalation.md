@@ -47,5 +47,22 @@ Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope CurrentUser -Force
 <img width="1190" height="783" alt="image" src="https://github.com/user-attachments/assets/6ea793df-1188-4c3c-99b1-7b529c6251e5" />
 
 
-Image of test start: 
+Image of test start and color code: 
 <img width="1418" height="1608" alt="image" src="https://github.com/user-attachments/assets/1489b968-4ba1-46dc-8b57-2526eebde0ad" />
+
+
+Questions to Answer:
+* What hash algorithm does WinPEAS use for verification? What is the file hash?
+1. WinPEAS uses SHA256 for its verification
+* What does the RED/YELLOW/GREEN color coding indicate?
+
+The colors indicate: 
+<img width="803" height="149" alt="image" src="https://github.com/user-attachments/assets/324b09c2-03c0-4e50-8d28-7aba801934b4" />
+
+* How long did the full scan take? What factors affect scan duration?
+1. It took about 8-10 minutes to get to this screen, then it wouldn't move for hours:
+<img width="1410" height="908" alt="image" src="https://github.com/user-attachments/assets/cee3a437-aeca-4a49-82ce-e96df6b93eac" />
+
+## Task 2: Setup Vulnerable VM
+### Objective: Setup insecure settings on Windows 10 VM that allow local privilege escalation
+
