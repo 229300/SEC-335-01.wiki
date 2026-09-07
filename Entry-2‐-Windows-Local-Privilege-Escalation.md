@@ -77,10 +77,24 @@ dir winPEAS.ps1
 * Output:
 <img width="349" height="114" alt="image" src="https://github.com/user-attachments/assets/fab7ffb9-b7e3-44b5-bda2-908ee512da48" />
 
+### I ran into issues here 
+* Ensure I'm in the **winpeas** directory
+````
+dir
+````
+
+* If no output the folder is empty, so redownload the file:
+
+````
+curl.exe -L -o winPEAS.ps1 https://raw.githubusercontent.com/peass-ng/PEASS-ng/master/winPEAS/winPEASps1/winPEAS.ps1
+````
+
+````
+Get-FileHash -LiteralPath "$HOME\winpeas\winPEAS.ps1" -Algorithm SHA256
+````
+
+
 4. **Verify the file hash before execution**
-````
-Get-FileHash .\winPEAS.ps1 -Algorithm SHA256
-````
 5. **Set the PowerShell execution policy so it bypasses the Current User. Do not enable global “Unrestricted” policies. Using “Bypass” is a technique used by threat actors to run scripts quickly.**
 6. **Perform the step above before running the script below.**
 7. **Run WinPEAS and capture the output**
