@@ -66,3 +66,26 @@ The colors indicate:
 ## Task 2: Setup Vulnerable VM
 ### Objective: Setup insecure settings on Windows 10 VM that allow local privilege escalation
 
+1. Download the **winlocalpriv_escalation.zip** file from Canvas. Password for the archive is: **password**
+2. Unzip the file (Compressed zipped folder):
+* Locate the file in my Downloads
+* Right-click the .zip file and select **Extract All...** --> **Extract**
+3. Open an Elevated PowerShell Prompt
+4. Navigate to regular file explorer window and open the unzipped folder
+* Looks like: 
+<img width="1089" height="442" alt="image" src="https://github.com/user-attachments/assets/37a28683-fcd3-4955-99b0-5072f6f65c05" />
+
+5. Back to Powershell and type:
+````
+cd "C:\Users\champuser\Downloads\localpriv"
+````
+
+6. Looks like:
+<img width="723" height="212" alt="image" src="https://github.com/user-attachments/assets/8e3df9bc-2f23-42f9-9fd6-609dfec0070f" />
+
+* Document the bypass method:
+<img width="1185" height="346" alt="image" src="https://github.com/user-attachments/assets/f5bfeced-f94a-481e-a535-cbc2fb94250f" />
+
+* Document the 10 vulnerabilities to explain how it elevates privileges. This should explain what specific weakness is being exploited:
+<img width="767" height="539" alt="image" src="https://github.com/user-attachments/assets/67c5349e-63d6-4c42-9380-41930ac33f3f" />
+
