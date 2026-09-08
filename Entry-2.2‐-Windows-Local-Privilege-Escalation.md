@@ -89,7 +89,27 @@ cd "C:\Users\champuser\Downloads\localpriv"
 * Document the 10 vulnerabilities to explain how it elevates privileges. This should explain what specific weakness is being exploited:
 <img width="767" height="539" alt="image" src="https://github.com/user-attachments/assets/67c5349e-63d6-4c42-9380-41930ac33f3f" />
 
-## Task 3: Re-run WinPeas
-### Objective: Interpret the output of WinPeas.
+## Task 4: Exploitation
+### Objective: Create a payload with msfvenom, start a Metasploit listener, and Elevate ‘champuser’ to the SYSTEM context.
 
-### Re-run WinPeas and identify each of the 10 vulnerabilities
+## On Kali
+### Objective: Create malicious payloads (a malicious file - executable, web script, etc.) and listener.
+
+1. Open Command Prompt
+2. Check IP Address
+* Type:
+````
+ip -br addr
+````
+* Output:
+<img width="682" height="111" alt="image" src="https://github.com/user-attachments/assets/e1a46ec1-ca20-40d8-a164-d28b819ed428" />
+
+
+* **I have 2 IPs I need to see which one can reach my Windows VM**
+* My Windows IP is **10.0.17.50**, the command is:
+````
+ip route get 10.0.17.50
+````
+
+* Output:
+<img width="391" height="93" alt="image" src="https://github.com/user-attachments/assets/0ab560d7-66fb-4ad8-88fe-c8386d5532c1" />
