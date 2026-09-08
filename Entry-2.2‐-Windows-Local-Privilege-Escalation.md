@@ -89,3 +89,7 @@ cd "C:\Users\champuser\Downloads\localpriv"
 * Document the 10 vulnerabilities to explain how it elevates privileges. This should explain what specific weakness is being exploited:
 <img width="767" height="539" alt="image" src="https://github.com/user-attachments/assets/67c5349e-63d6-4c42-9380-41930ac33f3f" />
 
+## Task 3: Re-run WinPeas
+### Objective: Interpret the output of WinPeas.
+
+### Re-run WinPeas and identify each of the 10 vulnerabilities
