@@ -87,6 +87,12 @@ cd "C:\Users\champuser\Downloads\localpriv"
 <img width="1185" height="346" alt="image" src="https://github.com/user-attachments/assets/f5bfeced-f94a-481e-a535-cbc2fb94250f" />
 
 * Document the 10 vulnerabilities to explain how it elevates privileges. This should explain what specific weakness is being exploited:
+
+* Image 1:
+<img width="1280" height="1001" alt="image" src="https://github.com/user-attachments/assets/1b1fa6d9-37e8-4368-830f-1cb65d0a8067" />
+
+
+* Image 2:
 <img width="767" height="539" alt="image" src="https://github.com/user-attachments/assets/67c5349e-63d6-4c42-9380-41930ac33f3f" />
 
 ## Task 4: Exploitation
