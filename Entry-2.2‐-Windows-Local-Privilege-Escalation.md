@@ -177,3 +177,34 @@ jobs
 
 * Output:
 <img width="721" height="212" alt="image" src="https://github.com/user-attachments/assets/837f092f-cb4c-430c-8e58-148ea17a034c" />
+
+### Download missing.exe and svchost.exe on Windows VM
+1. Start on Kali VM in a new terminal
+2. Elevate to root
+````
+sudo -i
+````
+3. Check for both files
+````
+ls
+````
+* Output:
+<img width="708" height="239" alt="image" src="https://github.com/user-attachments/assets/7922ba84-1ee1-4540-8763-a3867e14dff6" />
+
+4. Start a simple web server:
+````
+python3 -m http.server 8000
+````
+* Output:
+<img width="715" height="341" alt="image" src="https://github.com/user-attachments/assets/8f39bb1c-954f-4f3c-a5a9-620b9de4e5d2" />
+
+5. Switch to Windows VM
+6. Go tp Chrome and type:
+````
+http://10.0.17.25:8000
+````
+
+7. There should be a plain directory listing page showing **missing.exe**, **svchost.exe**, and anything else in that Kali folder.
+* Output:
+
+8. Open Windows Security via Windows Search → Virus & threat protection → Manage settings → Temporarily turn off Real-time protection
