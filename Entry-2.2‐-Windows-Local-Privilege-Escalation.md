@@ -178,6 +178,11 @@ jobs
 * Output:
 <img width="721" height="212" alt="image" src="https://github.com/user-attachments/assets/837f092f-cb4c-430c-8e58-148ea17a034c" />
 
+
+***
+***
+
+
 ### Download missing.exe and svchost.exe on Windows VM
 1. Start on Kali VM in a new terminal
 2. Elevate to root
@@ -245,3 +250,9 @@ jobs
 ### Open Task Manager → Details tab → look for **missing.exe** running as a process. If it's not there, it either got blocked/quarantined silently, or it crashed instantly.
 1. 
 
+
+***
+***
+
+### Vulnerability 8/10:
+1. 
