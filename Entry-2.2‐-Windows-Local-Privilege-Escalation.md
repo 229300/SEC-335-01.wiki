@@ -180,3 +180,11 @@ jobs
 
 
 ***
+
+### Videos: 
+
+* Vulnerability 2 AlwaysInstallElevated- https://youtube.com/shorts/9b0G1rIRFjo?si=9hdhr2uHSmeKNQJm
+
+
+
+* Vulnerability 3 Weak Service Permissions- https://youtu.be/ugoNuuKh4sk?si=js4u9g-NtF5SciKY
