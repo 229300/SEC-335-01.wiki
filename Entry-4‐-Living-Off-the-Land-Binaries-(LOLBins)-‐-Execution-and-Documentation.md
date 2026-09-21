@@ -9,7 +9,8 @@
 ### Tech Journal Submission:
 * Link to LOLBin Identification and Documentation Table: https://docs.google.com/document/d/1lip9vycGr__Z2_hQXgy2WIgf2HHi6LYoFW6ongD2RDI/edit?tab=t.0
 
-Questions to Answer: 
+**Questions to Answer:**
+
 1. Which LOLBin appears in both advisories? 
 * 20 LOLBins appear in both adviseries but **certutil.exe, wmic.exe, and netsh.exe,** are all included in the Volt Typhoon advisory and discussed as classic Living Off The Land tools in the NSA/CISA guidance.
 2. Why do state-sponsored actors prefer LOLBins over custom malware?
@@ -153,3 +154,68 @@ wmic qfe list
 The output lists the installed Quick Fix Engineering (QFE) updates, the operating system's patch history on DESKTOP-64LA2VE, showing only six hotfixes: KB5013892, KB4470788, KB4535680, KB4589208, KB5014692, and KB5014031. An attacker will read this as a patch-level fingerprint, and the critical detail is how sparse and old this list is. The most recent InstalledOn dates are 6/19/2022, meaning the system has received no updates in over four years. This tells the attacker the host is almost certainly vulnerable to any privilege-escalation or remote-code-execution flaw patched after mid-2022, and they can look up the specific KB numbers to determine exactly which fixes are present and, due to their absence, which public exploits will work.
 
 * MITRE ATT&CK: T1082 (System Information Discovery)
+
+
+**Questions to Answer:**
+
+1. Which binary revealed the most useful information for lateral movement?
+* **arp -a** is the most valuable output for lateral movement so far, because it hands the attacker a ready-made list of live, reachable neighbors without sending a single scan packet. 
+2. Which binary's output would be most suspicious to a defender? 
+* Of the commands executed, **wmic qfe list** would be the most suspicious to a defender because **wmic.exe** is a well-known LOLBin that appears on virtually every detection watchlist. Also a normal user has no reason to enumerate the machine's complete patch history, whereas an attacker does exactly this to fingerprint missing updates and select an exploit.
+3. Why might a threat actor use wmic.exe instead of PowerShell for system queries?
+* Because PowerShell is heavily watched and wmic is not. Modern PowerShell has script-block logging, module logging, transcription, and AMSI (Anti-malware Scan Interface) inspecting what it does and many orgs now restrict or monitor it aggressively. **wmic.exe** is an old legacy binary with almost none of that instrumentation, isn't scanned by AMSI, is frequently ignored by defenders, and can pull the same WMI data. Basically, **wmic.exe** has lower visibility, while delivering the same result.
+
+***
+
+## Task 3: Execution, Download, and Defense Evasion LOLBin Execution
+##### Objective: Execute LOLBins used for file download, code execution, and defense evasion. Capture output and explain how each technique evades detection.
+
+* Goal: **Execute a benign demonstration on your Windows 10 VM (create a C:\temp folder first, clean up after each test)**
+
+* Every test should follow this flow:
+
+##### 1. Setup: make sure C:\temp exists (scratch folder).
+##### 2. Run the command.
+##### 3. Screenshot the output.
+##### 4. Explain why it evades detection.
+##### 5. Map it to the MITRE ATT&CK ID.
+##### 6. Clean up: delete whatever it created, close whatever it spawned.
+
+* Make the temp file:
+````
+mkdir C:\temp
+````
+* Ensure file is clean:
+````
+dir C:\temp
+````
+1. bitsadmin
+* Commands:
+````
+bitsadmin /transfer demoJob /download /priority normal "http://www.msftconnecttest.com/connecttest.txt" "C:\temp\bits_test.txt"
+````
+
+````
+type C:\temp\bits_test.txt
+````
+
+* Screenshot:
+<img width="713" height="308" alt="image" src="https://github.com/user-attachments/assets/d74a4446-f52f-4bf0-9a3f-7c93bc653a13" />
+
+* Why it evades detection:
+
+BITS is the same background service Windows Update and other legitimate Microsoft software use to fetch files, so the download blends into expected system traffic. The request comes from a trusted, signed Windows binary (bitsadmin.exe) rather than an unknown program. And BITS can queue, throttle, and resume transfers quietly in the background, meaning there's no obvious spike and nothing that looks like a suspicious download to a firewall or analyst.
+
+* MITRE ATT&CK: T1197 (BITS Jobs) and T1105 (Ingress Tool Transfer)
+
+* Clean up commands:
+````
+del C:\temp\bits_test.txt
+````
+
+````
+bitsadmin /reset
+````
+
+* Looks like:
+<img width="514" height="203" alt="image" src="https://github.com/user-attachments/assets/96db570e-2d89-4df3-8d98-77a266451ea5" />
