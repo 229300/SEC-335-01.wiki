@@ -432,7 +432,10 @@ del C:\temp\demo.xml
 ##### Objective: Build detection capabilities for LOLBin abuse and write a threat intelligence report based on your findings.
 
 ### Part A: Detection 
-1. Download and install Sysmon. Use the Sysmon XML configuration file from SwiftOnSecurity as a default configuration for what to log.
+
+**Download and install Sysmon. Use the Sysmon XML configuration file from SwiftOnSecurity as a default configuration for what to log.**
+
+1. Grab it from Microsoft Sysinternals
 * Commands:
 ````
 bitsadmin /transfer sysmon /download /priority normal "https://download.sysinternals.com/files/Sysmon.zip" "C:\temp\Sysmon.zip"
@@ -442,19 +445,35 @@ bitsadmin /transfer sysmon /download /priority normal "https://download.sysinter
 Expand-Archive C:\temp\Sysmon.zip C:\temp\Sysmon
 ````
 
-* Outputs:
+* Screenshot of Output:
 <img width="729" height="199" alt="image" src="https://github.com/user-attachments/assets/dc2a861e-4779-4f1e-bc38-aabf7d895d4e" />
 
-* More Commands:
+2. Download the SwiftOnSecurity config into the same folder:
+* Command:
 ````
-a
+bitsadmin /transfer cfg /download /priority normal "https://raw.githubusercontent.com/SwiftOnSecurity/sysmon-config/master/sysmonconfig-export.xml" "C:\temp\Sysmon\sysmonconfig-export.xml"
+````
+
+* Screenshot of Output:
+<img width="789" height="175" alt="image" src="https://github.com/user-attachments/assets/0d30609a-152d-4f2f-b3f9-2104e9f719ca" />
+
+3. In Elevated PowerShell -> Install Sysmon with that config:
+* Commands:
+````
+cd C:\temp\Sysmon
 ````
 
 ````
-a
+.\Sysmon64.exe -accepteula -i sysmonconfig-export.xml
 ````
 
-2. Execute at least 5 of your LOLBins and show their execution in the Sysmon logs
+
+* Screenshot of Output:
+<img width="964" height="592" alt="image" src="https://github.com/user-attachments/assets/69110099-63fb-44bd-98ea-8ef88627306e" />
+
+
+
+**Execute at least 5 of your LOLBins and show their execution in the Sysmon logs**
 
 
 
