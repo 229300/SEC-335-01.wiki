@@ -1,0 +1,155 @@
+## Lab Environment Setup
+##### Use your Windows 10 VM on Proxmox. You need standard user and administrator access.
+
+##### No special software installation is required. All LOLBins used in this assignment are native Windows binaries.
+
+## Task 1: LOLBin Identification and Documentation
+##### Objective: Read both advisories and extract every LOLBin referenced. Update your Tech Journal mapping each binary to its legitimate purpose, abuse capability, and MITRE ATT&CK technique ID.
+
+### Tech Journal Submission:
+* Link to LOLBin Identification and Documentation Table: https://docs.google.com/document/d/1lip9vycGr__Z2_hQXgy2WIgf2HHi6LYoFW6ongD2RDI/edit?tab=t.0
+
+Questions to Answer: 
+1. Which LOLBin appears in both advisories? 
+* 20 LOLBins appear in both adviseries but **certutil.exe, wmic.exe, and netsh.exe,** are all included in the Volt Typhoon advisory and discussed as classic Living Off The Land tools in the NSA/CISA guidance.
+2. Why do state-sponsored actors prefer LOLBins over custom malware?
+* Because it maximizes stealth and deniability. Signed and native binaries slip past antivirus and application-control rules that would otherwise catch unknown executables. Their activity looks like normal admin work, so it gets lost in the noise of the logs. Nothing is written to disk, which leaves little forensic evidence. No malware sample to reverse-engineer or trace back to anyone. And there's no custom tooling to build or risk exposing.
+3. What is the "living off the land" naming convention based on?
+* It comes from the well-known expression, surviving off resources already present in your surroundings rather than carrying your own supplies. Applied to intrusions, the threat actor attacks using tools already installed on the target instead of importing their own malware.
+
+***
+## Task 2: Discovery and Reconnaissance LOLBin Execution
+##### Objective: Execute LOLBins used for system discovery and reconnaissance. Capture output and explain what each reveals to an attacker.
+
+### Tech Journal Submission:
+1. Command:
+````
+systeminfo
+````
+* Screenshot:
+<img width="1129" height="993" alt="image" src="https://github.com/user-attachments/assets/5508a8cf-a1fe-416d-845b-67e3efc363f3" />
+
+* What the Output Reveals to an Attacker:
+
+The output identifies the host as DESKTOP-64LA2VE running Microsoft Windows 10 Enterprise LTSC, OS Version 10.0.17763 (Build 17763), configured as a Standalone Workstation in the WORKGROUP domain. An attacker would check the OS version and patch level first: Build 17763 is the older Windows 10 1809 / LTSC 2019 release, and only 6 hotfixes are installed, which strongly suggests the system is missing many later security updates. an unpatched build lets the attacker match it against known public exploits for privilege escalation or remote code execution without needing to find a novel vulnerability.
+
+* MITRE ATT&CK: T1082 (System Information Discovery)
+
+2. Command:
+````
+ipconfig /all
+````
+
+* Screenshot:
+<img width="952" height="701" alt="image" src="https://github.com/user-attachments/assets/f9e244c5-9713-492f-b3e0-791a388c4773" />
+
+* What the Output Reveals to an Attacker:
+
+The output shows the host DESKTOP-64LA2VE with the IPv4 address 10.0.17.50, subnet mask 255.255.255.0, default gateway 10.0.17.2, and physical (MAC) address BC-24-11-FA-65-24. An attacker maps the network first: the /24 subnet mask tells them the local network spans 10.0.17.1 through 10.0.17.254, this gives them a defined range of up to 254 hosts to scan for lateral movement, and the default gateway at 10.0.17.2 identifies the router as the path to other network segments. The most valuable field here is the DNS Suffix Search List of cyber.local, a **.local** domain name is a strong indicator that an Active Directory environment exists.
+
+* MITRE ATT&CK: T1016 (System Network Configuration Discovery)
+
+
+3. Commands:
+````
+net user
+````
+
+````
+net localgroup administrators
+````
+
+* Screenshot:
+<img width="975" height="490" alt="image" src="https://github.com/user-attachments/assets/965edff8-00af-4f40-9171-f2c61a7d7c4a" />
+
+
+* What the Output Reveals to an Attacker:
+
+The net user output lists all local accounts on DESKTOP-64LA2VE. An attacker would review the account list to identify targets for credential theft and to separate real user accounts (Administrator, champuser, daniel.scott) from built-in service accounts (DefaultAccount, WDAGUtilityAccount) and the Guest account. The net localgroup administrators output is critical because it names exactly who holds full control of the machine: Administrator, champuser, and daniel.scott are all members of the local Administrators group. This tells the attacker that the currently logged-in user is already a local administrator, meaning no privilege escalation is required on this host. Now they can dump credentials, disable defenses, or install persistence immediately.
+
+* MITRE ATT&CK: T1087.001 (Account Discovery: Local Account) and T1069.001 (Permission Groups Discovery: Local Groups)
+
+4. Command:
+````
+tasklist /v
+````
+
+* Screenshot:
+<img width="1190" height="993" alt="image" src="https://github.com/user-attachments/assets/2be93d6d-9179-42a4-83e8-ef52874796de" />
+
+* What the Output Reveals to an Attacker:
+
+The output lists every running process on DESKTOP-64LA2VE with its Image Name, PID, Session, memory usage, and owning User Name. An attacker scans the process list to understand what is running on the host and, critically, to check for security software.
+
+* MITRE ATT&CK: T1057 (Process Discovery)
+
+5. Command:
+````
+netstat -ano
+````
+
+* Screenshot:
+<img width="900" height="844" alt="image" src="https://github.com/user-attachments/assets/c2311534-c53a-4769-b147-d3173488d592" />
+
+
+
+* What the Output Reveals to an Attacker:
+
+The output lists all active TCP/UDP connections and listening ports on DESKTOP-64LA2VE, each tied to a PID by the -o flag. An attacker reads the listening ports first to map the host's attack surface. TCP 135 (RPC), 139 and 445 (SMB/NetBIOS), and the dynamic RPC range (49664–49674) confirm that SMB and RPC services are exposed. These are prime targets for remote exploitation, lateral movement, and credential-relay attacks.
+
+* MITRE ATT&CK: T1049 (System Network Connections Discovery)
+
+
+6. Command
+````
+arp -a
+````
+
+* Screenshot:
+<img width="755" height="643" alt="image" src="https://github.com/user-attachments/assets/ad669432-353a-46c8-ba0f-cac99d165516" />
+
+
+* What the Output Reveals to an Attacker:
+
+The output shows the ARP cache for interface 10.0.17.50, listing the IP to MAC mappings of every other host this machine has recently communicated with on the local network. This is the most valuable output for lateral movement so far, because it hands the attacker a ready-made list of live, reachable neighbors without sending a single scan packet.
+
+
+* MITRE ATT&CK: T1018 (Remote System Discovery)
+
+
+7. Commands:
+````
+whoami /priv
+````
+
+````
+whomai /groups
+````
+
+* Screenshot:
+<img width="1185" height="914" alt="image" src="https://github.com/user-attachments/assets/fa5962c4-fd92-4802-acc7-ecc6ac337973" />
+
+
+
+* What the Output Reveals to an Attacker:
+
+The whoami /priv output shows the privileges held by champuser's current token, and nearly all are Disabled. Only SeChangeNotifyPrivilege (bypass traverse checking) is Enabled, which is the default for any standard user. A critical detail is in the whoami /groups output: BUILTIN\Administrators is present but marked "Group used for deny only," and the process is running at Mandatory Label\Medium Mandatory Level rather than High. This is the signature of a UAC filtered (split) token and it confirms that champuser is a local administrator but is currently running a non-elevated process. So the admin rights exist but are switched off in this token, for an attacker this is a major finding because it means no privilege-escalation exploit is needed at all.
+
+* MITRE ATT&CK: T1033 (System Owner/User Discovery) and T1069.001 (Permission Groups Discovery: Local Groups)
+
+
+8. Command:
+````
+wmic qfe list
+````
+
+* Screenshot:
+<img width="1414" height="404" alt="image" src="https://github.com/user-attachments/assets/a66f32f4-5df9-46e2-9eca-1f9bc85b2e84" />
+
+
+
+* What the Output Reveals to an Attacker:
+
+The output lists the installed Quick Fix Engineering (QFE) updates, the operating system's patch history on DESKTOP-64LA2VE, showing only six hotfixes: KB5013892, KB4470788, KB4535680, KB4589208, KB5014692, and KB5014031. An attacker will read this as a patch-level fingerprint, and the critical detail is how sparse and old this list is. The most recent InstalledOn dates are 6/19/2022, meaning the system has received no updates in over four years. This tells the attacker the host is almost certainly vulnerable to any privilege-escalation or remote-code-execution flaw patched after mid-2022, and they can look up the specific KB numbers to determine exactly which fixes are present and, due to their absence, which public exploits will work.
+
+* MITRE ATT&CK: T1082 (System Information Discovery)
