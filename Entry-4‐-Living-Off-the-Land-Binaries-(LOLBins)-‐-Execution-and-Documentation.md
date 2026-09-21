@@ -401,11 +401,20 @@ certutil.exe -urlcache * delete
 C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe C:\temp\demo.xml
 ````
 
-* Why it evades detection:
-
 
 * Screenshot:
 <img width="1082" height="644" alt="image" src="https://github.com/user-attachments/assets/2f01ba45-3e92-49c0-bfce-afaa825a60f9" />
+
+
+* Why it evades detection:
+
+MSBuild is a signed Microsoft build tool that ships with .NET, so it's allowlisted.  It compiles code in memory, so there's no separate compiler and no malicious binary to catch.
+
+
+* Clean up the test:
+````
+del C:\temp\demo.xml
+````
 
 
 That's a useful detection artifact for Task 4: those fake certificate headers around non-certificate data are a tell-tale sign of certutil being abused to encode a payload:
