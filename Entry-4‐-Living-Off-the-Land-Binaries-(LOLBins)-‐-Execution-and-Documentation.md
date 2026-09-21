@@ -189,7 +189,7 @@ mkdir C:\temp
 ````
 dir C:\temp
 ````
-1. bitsadmin
+1. bitsadmin.exe
 * Commands:
 ````
 bitsadmin /transfer demoJob /download /priority normal "http://www.msftconnecttest.com/connecttest.txt" "C:\temp\bits_test.txt"
@@ -219,3 +219,47 @@ bitsadmin /reset
 
 * Looks like:
 <img width="514" height="203" alt="image" src="https://github.com/user-attachments/assets/96db570e-2d89-4df3-8d98-77a266451ea5" />
+
+
+* Make another temp file
+1. certutil.exe encode/decode
+
+* Commands:
+````
+"Hello LOLBin" | Out-File -Encoding ascii C:\temp\secret.txt
+````
+
+````
+certutil.exe -encode C:\temp\secret.txt C:\temp\secret.b64
+````
+
+````
+certutil.exe -decode C:\temp\secret.b64 C:\temp\decoded.txt
+````
+
+````
+type C:\temp\decoded.txt
+````
+
+* Screenshot:
+<img width="829" height="448" alt="image" src="https://github.com/user-attachments/assets/5068ac3d-3543-4262-9c8a-39a0a6a854f5" />
+
+
+* Why it evades detection:
+
+The encode function transforms the file's contents into Base64, which disguises the payload from signature-based and keyword-based scanners. Antivirus and content filters that look for known-bad strings or file signatures see only harmless-looking Base64 text instead of the real content. Attackers use this to smuggle malicious files past inspection. Because **certutil.exe** is a signed, native Microsoft tool doing what looks like ordinary certificate work, neither the encoding nor the decoding step raises the alarm that running an unknown packer or encoder would.
+
+* MITRE ATT&CK: T1140 (Deobfuscate/Decode Files or Information)
+
+* Clean up this test:
+````
+del C:\temp\secret.txt,C:\temp\secret.b64,C:\temp\decoded.txt
+````
+
+
+
+
+
+
+That's a useful detection artifact for Task 4: those fake certificate headers around non-certificate data are a tell-tale sign of certutil being abused to encode a payload:
+<img width="491" height="100" alt="image" src="https://github.com/user-attachments/assets/49e50a62-71ed-405b-943a-c8eb090d52d3" />
