@@ -3,6 +3,10 @@
 
 ##### No special software installation is required. All LOLBins used in this assignment are native Windows binaries.
 
+***
+***
+
+
 ## Task 1: LOLBin Identification and Documentation
 ##### Objective: Read both advisories and extract every LOLBin referenced. Update your Tech Journal mapping each binary to its legitimate purpose, abuse capability, and MITRE ATT&CK technique ID.
 
@@ -19,6 +23,8 @@
 * It comes from the well-known expression, surviving off resources already present in your surroundings rather than carrying your own supplies. Applied to intrusions, the threat actor attacks using tools already installed on the target instead of importing their own malware.
 
 ***
+***
+
 ## Task 2: Discovery and Reconnaissance LOLBin Execution
 ##### Objective: Execute LOLBins used for system discovery and reconnaissance. Capture output and explain what each reveals to an attacker.
 
@@ -166,6 +172,7 @@ The output lists the installed Quick Fix Engineering (QFE) updates, the operatin
 * Because PowerShell is heavily watched and wmic is not. Modern PowerShell has script-block logging, module logging, transcription, and AMSI (Anti-malware Scan Interface) inspecting what it does and many orgs now restrict or monitor it aggressively. **wmic.exe** is an old legacy binary with almost none of that instrumentation, isn't scanned by AMSI, is frequently ignored by defenders, and can pull the same WMI data. Basically, **wmic.exe** has lower visibility, while delivering the same result.
 
 ***
+***
 
 ## Task 3: Execution, Download, and Defense Evasion LOLBin Execution
 ##### Objective: Execute LOLBins used for file download, code execution, and defense evasion. Capture output and explain how each technique evades detection.
@@ -221,6 +228,9 @@ bitsadmin /reset
 <img width="514" height="203" alt="image" src="https://github.com/user-attachments/assets/96db570e-2d89-4df3-8d98-77a266451ea5" />
 
 
+***
+
+
 * Make another temp file
 1. certutil.exe encode/decode
 
@@ -263,3 +273,5 @@ del C:\temp\secret.txt,C:\temp\secret.b64,C:\temp\decoded.txt
 
 That's a useful detection artifact for Task 4: those fake certificate headers around non-certificate data are a tell-tale sign of certutil being abused to encode a payload:
 <img width="491" height="100" alt="image" src="https://github.com/user-attachments/assets/49e50a62-71ed-405b-943a-c8eb090d52d3" />
+
+
