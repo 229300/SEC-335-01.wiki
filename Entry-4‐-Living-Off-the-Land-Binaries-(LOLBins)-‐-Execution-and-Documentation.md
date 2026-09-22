@@ -476,26 +476,43 @@ cd C:\temp\Sysmon
 **Execute at least 5 of your LOLBins and show their execution in the Sysmon logs**
 
 * **Sysmon Logs:**
-1. msbuild:
-<img width="825" height="712" alt="image" src="https://github.com/user-attachments/assets/358424aa-b145-4c55-af3f-70afdbfcf8e8" />
+1. msbuild.exe:
+<img width="809" height="806" alt="image" src="https://github.com/user-attachments/assets/813a795e-85d3-423d-a2c2-1acd511dfd9a" />
 
-2. mshta:
+***
+
+
+2. mshta.exe:
 <img width="821" height="807" alt="image" src="https://github.com/user-attachments/assets/f3e8a92e-3dc7-4433-9bb7-7e6fe14c54b2" />
+
+***
+
 
 3. regsvr32.exe:
 <img width="816" height="803" alt="image" src="https://github.com/user-attachments/assets/bc6a191e-c577-41bc-b440-6b3f7a3e9ed5" />
 
+***
+
+
 4. certutil.exe:
 <img width="806" height="807" alt="image" src="https://github.com/user-attachments/assets/a0a95f34-f67e-4c2a-9ee5-90176f9cce26" />
+
+***
+
 
 5. bitsadmin.exe:
 <img width="819" height="804" alt="image" src="https://github.com/user-attachments/assets/e67de42e-dde3-44f2-9fc0-d1b1ace78e40" />
 
+***
 
+### Part B: Threat Report
 
+1. Executice Summary- Living Off the Land Binaries (LOLBins) are legitimate, Microsoft-signed executables that ship with Windows and are abused by threat actors to carry out attacks. Because these binaries are trusted, expected on every system, and digitally signed, their malicious use blends in with normal administrative activity while routinely bypassing antivirus and application-allowlisting controls. There is no malware file to signature, little forensic residue, and the process names themselves look benign. The only reliable signal is the command line and the behavior around each execution.
 
+2. LOLBIN Documentation- Link: https://docs.google.com/document/d/1lip9vycGr__Z2_hQXgy2WIgf2HHi6LYoFW6ongD2RDI/edit?tab=t.0
 
-That's a useful detection artifact for Task 4: those fake certificate headers around non-certificate data are a tell-tale sign of certutil being abused to encode a payload:
-<img width="491" height="100" alt="image" src="https://github.com/user-attachments/assets/49e50a62-71ed-405b-943a-c8eb090d52d3" />
+3. Execution Evidence- Throughout the Tech Journal
+4. Detection Recommendations- Throughout the Tech Journal
+5. Mitigation Recommendations- These signed system binaries cannot simply be blocked without breaking Windows, so use them in audit mode first, then constrain high-risk binaries by path, parent, and argument. Enable Microsoft Defender Attack Surface Reduction (ASR) rules that specifically block regsvr32/mshta script abuse and Office child-process creation.  Use Group Policy to enable command-line process auditing, which records Event ID 4688 along with the full command line of each process. Turn on PowerShell script-block logging, module logging, and transcription. Forward all of these logs to your SIEM so they can be monitored and analyzed in one place.
 
 
