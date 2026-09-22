@@ -515,4 +515,13 @@ cd C:\temp\Sysmon
 4. Detection Recommendations- Throughout the Tech Journal
 5. Mitigation Recommendations- These signed system binaries cannot simply be blocked without breaking Windows, so use them in audit mode first, then constrain high-risk binaries by path, parent, and argument. Enable Microsoft Defender Attack Surface Reduction (ASR) rules that specifically block regsvr32/mshta script abuse and Office child-process creation.  Use Group Policy to enable command-line process auditing, which records Event ID 4688 along with the full command line of each process. Turn on PowerShell script-block logging, module logging, and transcription. Forward all of these logs to your SIEM so they can be monitored and analyzed in one place.
 
+**Questions to Answer:**
+
+1. Which LOLBin would be hardest to detect with standard logging?
+* mshta.exe with the inline javascript: payload because it writes no file to disk. This means there's nothing for a file scanner to catch, and the process name is a legitimate signed Windows binary. Without the command-line capture, all a defender sees is: **mshta.exe ran**, which is unremarkable.
+2. What is the trade-off between blocking LOLBin execution and breaking legitimate system functionality?
+* You generally can't block OS tooling by name without breaking patching, software installs, and administration, and you'll drown in false positives. So the trade-off is: overblocking causes operational breakage, and underblocking can leave the technique available.
+3. How would you prioritize which LOLBins to monitor first?
+* I would balance impact against how often it's used legitimately. Prioritizing binaries that are high impact and rarely legitimate.
+
 
