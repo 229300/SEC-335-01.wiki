@@ -22,8 +22,52 @@
 #### Objective: Use LOLBins to enumerate host information. Save the output of each command to a separate file
 #### Find the native Windows command to run the commands below, some are likely from the LOLBins assignment. Run each command as the champuser account. Redirect output to files in C:\temp\ (create this folder if it doesn’t exist.). Save all the commands to a script (.bat or Powershell, your choice).
 
-1. Have a temporary directory:
+### Enumeration Commands:
+
+| # | Description |
+|---|---|
+| 1 | Current user, groups, and privileges |
+| 2 | Running processes |
+| 3 | Open network sockets and connections |
+| 4 | Running services |
+| 5 | All local user accounts |
+| 6 | All local groups |
+| 7 | Users in the Administrators group |
+| 8 | Network configuration (IP, gateway, DNS) |
+| 9 | Firewall policies |
+| 10 | ARP table |
+| 11 | SMB sessions |
+| 12 | System information |
+
+
+***
+
+1. Create a temporary directory (if it doesn't exist):
 ````
 mkdir C:\temp
 ````
-2. 
+2. Write a Script in **Notepad++** (Had to download it):
+````
+whoami /all > C:\temp\01_user_groups_privs.txt
+tasklist > C:\temp\02_processes.txt
+netstat -ano > C:\temp\03_connections.txt
+tasklist /svc > C:\temp\04_services.txt
+net user > C:\temp\05_local_users.txt
+net localgroup > C:\temp\06_local_groups.txt
+net localgroup Administrators > C:\temp\07_admins.txt
+ipconfig /all > C:\temp\08_network_config.txt
+netsh advfirewall show allprofiles > C:\temp\09_firewall.txt
+arp -a > C:\temp\10_arp.txt
+net session > C:\temp\11_smb_sessions.txt
+systeminfo > C:\temp\12_systeminfo.txt
+````
+
+3. Save it as **enumerate.bat** to my **C:\temp** folder:
+* Ensure to change the file type to: **All Files** / Not a text (.txt) document
+* Looks like (Spaces aren't necessary, but it's easier to read): 
+<img width="1250" height="500" alt="image" src="https://github.com/user-attachments/assets/758d4dc4-7556-4c70-ac39-78a158ef0a5e" />
+
+
+
+
+
