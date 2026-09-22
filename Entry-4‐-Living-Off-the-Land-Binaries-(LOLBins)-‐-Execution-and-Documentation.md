@@ -16,7 +16,7 @@
 **Questions to Answer:**
 
 1. Which LOLBin appears in both advisories? 
-* 20 LOLBins appear in both adviseries but **certutil.exe, wmic.exe, and netsh.exe,** are all included in the Volt Typhoon advisory and discussed as classic Living Off The Land tools in the NSA/CISA guidance.
+* 20 LOLBins appear in both advisories but **certutil.exe, wmic.exe, and netsh.exe,** are all included in the Volt Typhoon advisory and discussed as classic Living Off The Land tools in the NSA/CISA guidance.
 2. Why do state-sponsored actors prefer LOLBins over custom malware?
 * Because it maximizes stealth and deniability. Signed and native binaries slip past antivirus and application-control rules that would otherwise catch unknown executables. Their activity looks like normal admin work, so it gets lost in the noise of the logs. Nothing is written to disk, which leaves little forensic evidence. No malware sample to reverse-engineer or trace back to anyone. And there's no custom tooling to build or risk exposing.
 3. What is the "living off the land" naming convention based on?
