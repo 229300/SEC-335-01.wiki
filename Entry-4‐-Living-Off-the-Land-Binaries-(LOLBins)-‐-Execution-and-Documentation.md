@@ -11,7 +11,7 @@
 ##### Objective: Read both advisories and extract every LOLBin referenced. Update your Tech Journal mapping each binary to its legitimate purpose, abuse capability, and MITRE ATT&CK technique ID.
 
 ### Tech Journal Submission:
-* Link to LOLBin Identification and Documentation Table: https://docs.google.com/document/d/1lip9vycGr__Z2_hQXgy2WIgf2HHi6LYoFW6ongD2RDI/edit?tab=t.0
+* Link to LOLBin Identification and Documentation Table: [Reference: LOLBins](https://docs.google.com/document/d/1lip9vycGr__Z2_hQXgy2WIgf2HHi6LYoFW6ongD2RDI/edit?tab=t.0)
 
 **Questions to Answer:**
 
@@ -509,7 +509,7 @@ cd C:\temp\Sysmon
 
 1. Executice Summary- Living Off the Land Binaries (LOLBins) are legitimate, Microsoft-signed executables that ship with Windows and are abused by threat actors to carry out attacks. Because these binaries are trusted, expected on every system, and digitally signed, their malicious use blends in with normal administrative activity while routinely bypassing antivirus and application-allowlisting controls. There is no malware file to signature, little forensic residue, and the process names themselves look benign. The only reliable signal is the command line and the behavior around each execution.
 
-2. LOLBIN Documentation- Link: https://docs.google.com/document/d/1lip9vycGr__Z2_hQXgy2WIgf2HHi6LYoFW6ongD2RDI/edit?tab=t.0
+2. LOLBIN Documentation- Link: [Reference: LOLBins](https://docs.google.com/document/d/1lip9vycGr__Z2_hQXgy2WIgf2HHi6LYoFW6ongD2RDI/edit?tab=t.0)
 
 3. Execution Evidence- Throughout the Tech Journal
 4. Detection Recommendations- Throughout the Tech Journal
