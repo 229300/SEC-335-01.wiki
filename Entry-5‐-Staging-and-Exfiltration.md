@@ -67,6 +67,30 @@ systeminfo > C:\temp\12_systeminfo.txt
 * Looks like (Spaces aren't necessary, but it's easier to read): 
 <img width="1250" height="500" alt="image" src="https://github.com/user-attachments/assets/758d4dc4-7556-4c70-ac39-78a158ef0a5e" />
 
-4. 
+4. Run the script:
+##### One way is to open File Explorer, navigate to my **enumerate.bat**, and double click it.
+
+* Instead I'm going to naviagte to Command Prompt and run the script inside of `C:\temp`
+* Change directory to my temp folder:
+````
+cd C:\temp
+````
+* Execute the script:
+````
+enumerate.bat
+````
+* Output looks like:
+<img width="965" height="785" alt="image" src="https://github.com/user-attachments/assets/b2b09bce-0d54-439b-8a21-e22bafe9c0ee" />
+
+* Check that all twelve files got created with real content:
+````
+dir C:\temp
+````
+* Output Screenshot:
+<img width="932" height="785" alt="image" src="https://github.com/user-attachments/assets/a92a540c-4386-4713-9253-c4dc17f2bff6" />
+
+#### I want to see the files with data. A file showing 0 bytes means that command produced no output.  Expect `11_smb_sessions.txt` to be empty, because net session usually returns `"Access is denied"` for a standard user.
+
+
 
 
