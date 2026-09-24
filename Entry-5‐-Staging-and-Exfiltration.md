@@ -67,7 +67,6 @@ systeminfo > C:\temp\12_systeminfo.txt
 * Looks like (Spaces aren't necessary, but it's easier to read): 
 <img width="1250" height="500" alt="image" src="https://github.com/user-attachments/assets/758d4dc4-7556-4c70-ac39-78a158ef0a5e" />
 
-
-
+4. 
 
 
