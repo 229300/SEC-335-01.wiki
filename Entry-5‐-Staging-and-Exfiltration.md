@@ -82,7 +82,7 @@ enumerate.bat
 * Output looks like:
 <img width="965" height="785" alt="image" src="https://github.com/user-attachments/assets/b2b09bce-0d54-439b-8a21-e22bafe9c0ee" />
 
-* Check that all twelve files got created with real content:
+* Check that all 12 files got created with real content:
 ````
 dir C:\temp
 ````
@@ -96,7 +96,43 @@ dir C:\temp
 type C:\temp\01_user_groups_privs.txt
 ```
 
-5. The 5 additional LOLBin commands
+5. Srcipt for 5 additional LOLBin commands in Notepad++:
+```
+driverquery                          > C:\temp\13_drivers.txt
+schtasks /query /fo LIST /v          > C:\temp\14_scheduled_tasks.txt
+wmic qfe list                        > C:\temp\15_patches.txt
+net accounts                         > C:\temp\16_password_policy.txt
+route print                          > C:\temp\17_routing_table.txt
+```
+
+6. Save it as **extra5.bat** to my **C:\temp** folder:
+* Ensure to change the file type to: **All Files** / Not a text (.txt) document
+* Looks like (Spaces aren't necessary, but it's easier to read):
+<img width="976" height="288" alt="image" src="https://github.com/user-attachments/assets/b913b1d1-9cc0-4d2b-8be4-e7848555e059" />
+
+6. Run the script:
+* Navigate to Command Prompt and run the script inside of `C:\temp`
+* Change directory to my temp folder:
+```
+cd C:\temp
+````
+* Execute the script:
+```
+extra5.bat
+````
+* Output looks like:
+<img width="937" height="343" alt="image" src="https://github.com/user-attachments/assets/11f36b96-1341-4a84-8105-9dc20618ec07" />
+
+* Check that all 17 files are present with real content:
+````
+dir C:\temp
+````
+* Output Screenshot:
+<img width="840" height="784" alt="image" src="https://github.com/user-attachments/assets/0f3ab586-b34d-419e-80df-dbca4a6924c9" />
+
+
+
+
 
 
 
