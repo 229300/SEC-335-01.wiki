@@ -110,7 +110,7 @@ route print                          > C:\temp\17_routing_table.txt
 * Looks like (Spaces aren't necessary, but it's easier to read):
 <img width="976" height="288" alt="image" src="https://github.com/user-attachments/assets/b913b1d1-9cc0-4d2b-8be4-e7848555e059" />
 
-6. Run the script:
+7. Run the script:
 * Navigate to Command Prompt and run the script inside of `C:\temp`
 * Change directory to my temp folder:
 ```
@@ -130,9 +130,41 @@ dir C:\temp
 * Output Screenshot:
 <img width="840" height="784" alt="image" src="https://github.com/user-attachments/assets/0f3ab586-b34d-419e-80df-dbca4a6924c9" />
 
+8. Researching the 5 additonnal LOLBins:
 
+* Command: `driverquery`
+* What it gathers: Gathers a list of every installed device driver, including display name, type, and link date.
+* Why an attacker wants it: Outdated or third-party drivers are a common privilege-escalation path. A known vulnerable driver can be abused to run code in the kernel, so noticing one here points to an escalation route.
 
+***
 
+* Command: `schtasks /query /fo LIST /v` (the /fo LIST sets list format, /v makes it verbose and verbose = more detailed output)
+* What it gathers: Gathers all scheduled tasks with full detail, including what program each runs, when, and under which user account.
+* Why an attacker wants it: Scheduled tasks are a favorite amongst persistence spots, and task actions can contain hardcoded credentials at times. They can also point at scripts an attacker can hijack.
+
+***
+
+* Command: `wmic qfe list` (qfe means Quick Fix Engineering, meaning patches)
+* What it gathers: It gathers the list of installed Windows hotfixes and patches with their KB numbers and install dates.
+* Why an attacker wants it: To see which patches are present, and which are missing. It tells them exactly which known exploits the box is still vulnerable to.
+
+***
+
+* Command: `net accounts`
+* What it gathers: Gathers the local password policy, meaning minimum password length, password age limits, and account lockout threshold.
+* Why an attacker wants it: Tt tells them how aggressive they can be with password guessing. A high or missing lockout threshold means they can brute force without locking the account.
+
+***
+
+* Command: `route print`
+* What it gathers: Gathers the host's full IP routing table, showing which networks and gateways it can reach.
+* Why an attacker wants it: It reveals other subnets the machine talks to, which maps out where to move next for lateral movement.
+
+***
+
+9. Compression:
+
+#### After completing all enumeration commands, compress all output files into one archive using each of these compression tools from the “Lab Environment Setup.”
 
 
 
