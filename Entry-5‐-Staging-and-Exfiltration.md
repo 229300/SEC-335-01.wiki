@@ -89,7 +89,14 @@ dir C:\temp
 * Output Screenshot:
 <img width="932" height="785" alt="image" src="https://github.com/user-attachments/assets/a92a540c-4386-4713-9253-c4dc17f2bff6" />
 
-#### I want to see the files with data. A file showing 0 bytes means that command produced no output.  Expect `11_smb_sessions.txt` to be empty, because net session usually returns `"Access is denied"` for a standard user.
+#### I want to see the files with data. A file showing 0 bytes means that command produced no output.  However, I should expect `11_smb_sessions.txt` to be empty, because net session usually returns `"Access is denied"` for a standard user.
+
+* To spot-check that the content is actually there, open a file:
+```
+type C:\temp\01_user_groups_privs.txt
+```
+
+5. The 5 additional LOLBin commands
 
 
 
