@@ -166,6 +166,7 @@ dir C:\temp
 
 #### After completing all enumeration commands, compress all output files into one archive using each of these compression tools from the “Lab Environment Setup.”
 
+* Run these only after all my `.txt` files exist
 
 
 
