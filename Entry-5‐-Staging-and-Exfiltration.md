@@ -48,18 +48,18 @@ mkdir C:\temp
 ````
 2. Write a Script in **Notepad++** (Had to download it):
 ````
-whoami /all > C:\temp\01_user_groups_privs.txt
-tasklist > C:\temp\02_processes.txt
-netstat -ano > C:\temp\03_connections.txt
-tasklist /svc > C:\temp\04_services.txt
-net user > C:\temp\05_local_users.txt
-net localgroup > C:\temp\06_local_groups.txt
-net localgroup Administrators > C:\temp\07_admins.txt
-ipconfig /all > C:\temp\08_network_config.txt
-netsh advfirewall show allprofiles > C:\temp\09_firewall.txt
-arp -a > C:\temp\10_arp.txt
-net session > C:\temp\11_smb_sessions.txt
-systeminfo > C:\temp\12_systeminfo.txt
+whoami /all                              > C:\temp\01_user_groups_privs.txt
+tasklist                                 > C:\temp\02_processes.txt
+netstat -ano                             > C:\temp\03_connections.txt
+tasklist /svc                            > C:\temp\04_services.txt
+net user                                 > C:\temp\05_local_users.txt
+net localgroup                           > C:\temp\06_local_groups.txt
+net localgroup Administrators            > C:\temp\07_admins.txt
+ipconfig /all                            > C:\temp\08_network_config.txt
+netsh advfirewall show allprofiles       > C:\temp\09_firewall.txt
+arp -a                                   > C:\temp\10_arp.txt
+net session                              > C:\temp\11_smb_sessions.txt
+systeminfo                               > C:\temp\12_systeminfo.txt
 ````
 
 3. Save it as **enumerate.bat** to my **C:\temp** folder:
