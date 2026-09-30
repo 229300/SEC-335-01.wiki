@@ -180,13 +180,29 @@ cd "C:\Program Files\7-Zip"
 #### This command creates a password protected zip file, specifically a `.7z` file. containing all the text files from a specific folder. Think of it like taking a stack of loose papers, putting them into a secure lockbox, and locking it with a passcode. 
 
 
-* ##### 7z.exe: This starts the 7-Zip program.
-* ##### a: This stands for Add. It tells the program that I want to create a new archive `(a compressed folder)` and add files to it.
-* ##### -pSec335: This sets the password. The -p tells the program to lock the file, and Sec335 is the actual password required to open it later.
-* ##### C:\temp\enum_7z.7z: This is the destination. It tells the program exactly where to save the new lockbox and what to name it. In this case, it creates a file named `enum_7z.7z` inside the `C:\temp` folder.
-* ##### C:\temp\*.txt: This is the source. It tells the program exactly what items to put inside the lockbox. The asterisk (*) is a wildcard that means "everything." So, `*.txt` means "grab every single file in the `C:\temp` folder that ends in `.txt`."
+* ##### `7z.exe`: This starts the 7-Zip program.
+* ##### `a`: This stands for Add. It tells the program that I want to create a new archive `(a compressed folder)` and add files to it.
+* ##### `-pSec335`: This sets the password. The -p tells the program to lock the file, and Sec335 is the actual password required to open it later.
+* ##### `C:\temp\enum_7z.7z`: This is the destination. It tells the program exactly where to save the new lockbox and what to name it. In this case, it creates a file named `enum_7z.7z` inside the `C:\temp` folder.
+* ##### `C:\temp\*.txt`: This is the source. It tells the program exactly what items to put inside the lockbox. The asterisk (*) is a wildcard that means "everything." So, `*.txt` means "grab every single file in the `C:\temp` folder that ends in `.txt`."
+
+***
+
+* Bundle all of the text files from a specific folder into a single file (`.tar file`):
+```
+tar -cvf C:\temp\enum_tar.tar -C C:\temp *.txt
+```
+* What does the command above do?: 
+#### This command bundles all the text files from a specific folder into a single file, specifically a `.tar` file. Think of it like taking a stack of loose papers, putting them neatly into one large envelope, and while displaying the contents of the envelope. Crucially, unlike the 7-Zip command, tar only bundles files together. It does not compress or shrink them, and it does not password protect them.
 
 
-
+* ##### `tar`: This launches the `Tape Archive` program. (Historically used for actual tape backups, it's now just used to package files together).
+* ##### `-cvf`: These are three distinct instructions rolled into one:
+##### c (Create): Tells the program to create a brand new archive.
+##### v (Verbose): Tells the program to communicate with me. It will list the files on the screen one by one as it packages them.
+##### f (File): Tells the program that the next thing I type will be the name of the file I want to create.
+* ##### `C:\temp\enum_tar.tar`: This is the destination file. Because it immediately follows the `f` flag, now `tar` names my new master file `enum_tar.tar` and saves it inside the `C:\temp` folder.
+* ##### -`C C:\temp`: This is a location switch (Change Directory). It tells tar to mentally jump inside the C:\temp folder before looking for the files. This is a clever trick: it prevents tar from accidentally saving the long, ugly folder path (C:/temp/) inside the archive itself, keeping the files clean inside the envelope.
+* ##### `*.txt`: This is the source. Thanks to the `-C` switch right before it, `tar` looks inside `C:\temp` and says, "Grab every single file here that ends in `.txt` and put it in the envelope."
 
 
