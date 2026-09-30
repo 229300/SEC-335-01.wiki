@@ -166,7 +166,27 @@ dir C:\temp
 
 #### After completing all enumeration commands, compress all output files into one archive using each of these compression tools from the “Lab Environment Setup.”
 
-* Run these only after all my `.txt` files exist
+#### Run these only after all my `.txt` files exist
+
+* Change to 7-zip directory:
+```
+cd "C:\Program Files\7-Zip"
+```
+* Create a password protected zip file (`.7z` file)
+```
+7z.exe a -pSec335 C:\temp\enum_7z.7z C:\temp\*.txt
+```
+* What does the command above do?: 
+#### This command creates a password protected zip file, specifically a `.7z` file. containing all the text files from a specific folder. Think of it like taking a stack of loose papers, putting them into a secure lockbox, and locking it with a passcode. 
+
+
+* ##### 7z.exe: This starts the 7-Zip program.
+* ##### a: This stands for Add. It tells the program that I want to create a new archive `(a compressed folder)` and add files to it.
+* ##### -pSec335: This sets the password. The -p tells the program to lock the file, and Sec335 is the actual password required to open it later.
+* ##### C:\temp\enum_7z.7z: This is the destination. It tells the program exactly where to save the new lockbox and what to name it. In this case, it creates a file named `enum_7z.7z` inside the `C:\temp` folder.
+* ##### C:\temp\*.txt: This is the source. It tells the program exactly what items to put inside the lockbox. The asterisk (*) is a wildcard that means "everything." So, `*.txt` means "grab every single file in the `C:\temp` folder that ends in `.txt`."
+
+
 
 
 
