@@ -176,6 +176,9 @@ cd "C:\Program Files\7-Zip"
 ```
 7z.exe a -pSec335 C:\temp\enum_7z.7z C:\temp\*.txt
 ```
+* Output Screenshot:
+<img width="865" height="408" alt="image" src="https://github.com/user-attachments/assets/c71c907c-6539-4cc7-9e66-9fe68c4161ab" />
+
 * What does the command above do?: 
 #### This command creates a password protected zip file, specifically a `.7z` file. containing all the text files from a specific folder. Think of it like taking a stack of loose papers, putting them into a secure lockbox, and locking it with a passcode. 
 
@@ -192,6 +195,9 @@ cd "C:\Program Files\7-Zip"
 ```
 tar -cvf C:\temp\enum_tar.tar -C C:\temp *.txt
 ```
+* Output Screenshot:
+<img width="793" height="470" alt="image" src="https://github.com/user-attachments/assets/7f78808d-86aa-44f5-a908-cf149efbe33d" />
+
 * What does the command above do?: 
 #### This command bundles all the text files from a specific folder into a single file, specifically a `.tar` file. Think of it like taking a stack of loose papers, putting them neatly into one large envelope, and while displaying the contents of the envelope. Crucially, unlike the 7-Zip command, tar only bundles files together. It does not compress or shrink them, and it does not password protect them.
 
@@ -205,4 +211,12 @@ tar -cvf C:\temp\enum_tar.tar -C C:\temp *.txt
 * ##### -`C C:\temp`: This is a location switch (Change Directory). It tells tar to mentally jump inside the C:\temp folder before looking for the files. This is a clever trick: it prevents tar from accidentally saving the long, ugly folder path (C:/temp/) inside the archive itself, keeping the files clean inside the envelope.
 * ##### `*.txt`: This is the source. Thanks to the `-C` switch right before it, `tar` looks inside `C:\temp` and says, "Grab every single file here that ends in `.txt` and put it in the envelope."
 
+***
 
+10. Navigate to PowerShell to run Compress-Archive:
+* Command:
+```
+Compress-Archive -Path C:\temp\*.txt -DestinationPath C:\temp\enum_zip.zip
+```
+* Output Screenshot:
+<img width="856" height="41" alt="image" src="https://github.com/user-attachments/assets/6e749ec9-2da3-4f75-9234-b6f6602cd98a" />
