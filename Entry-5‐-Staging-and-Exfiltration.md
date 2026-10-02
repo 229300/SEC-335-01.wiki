@@ -257,7 +257,7 @@ C:\temp\17_routing_table.txt
 * Looks like:
 <img width="716" height="663" alt="image" src="https://github.com/user-attachments/assets/35f279d5-85e0-417f-b5aa-fb9b287b5242" />
 
-14. Run `makecab`in Cmmmand Prompt:
+14. Run `makecab` in Command Prompt:
 ```
 cd C:\temp
 ```
@@ -265,14 +265,19 @@ cd C:\temp
 ```
 makecab /f enum.ddf
 ```
+##### The `/f` flag tells makecab "use this directive file." It'll scroll through each file as it adds it and finish with a summary showing the total bytes and the cab it created.
+
+* Output Screenshot:
+<img width="853" height="344" alt="image" src="https://github.com/user-attachments/assets/4e54231e-34ed-4519-b1ad-ae92dd10a7ee" />
 
 15. Confirm it Worked:
 * Ensure the cab exists:
 ```
 dir C:\temp\enum_cab.cab
 ```
-
 * Output Screenshot:
+<img width="716" height="277" alt="image" src="https://github.com/user-attachments/assets/d97b9142-7af9-494a-a26b-b6e39fce75ca" />
+
 
 
 #### One heads-up:
@@ -280,4 +285,5 @@ dir C:\temp\enum_cab.cab
 ```
 del C:\temp\setup.inf C:\temp\setup.rpt
 ```
+
 
