@@ -287,3 +287,9 @@ del C:\temp\setup.inf C:\temp\setup.rpt
 ```
 
 
+***
+
+## Task 2: Exfiltration via C2 Channel
+#### Objective: Establish a reverse shell and exfiltrate the compressed archives to your C2 server.
+
+### Part A: Reverse Shell Setup
