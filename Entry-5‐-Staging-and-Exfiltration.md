@@ -220,3 +220,64 @@ Compress-Archive -Path C:\temp\*.txt -DestinationPath C:\temp\enum_zip.zip
 ```
 * Output Screenshot:
 <img width="856" height="41" alt="image" src="https://github.com/user-attachments/assets/6e749ec9-2da3-4f75-9234-b6f6602cd98a" />
+
+11. Using `makecab`
+##### Why the .ddf is needed
+##### Unlike `7-Zip`, `tar`, and `Compress-Archive`, `makecab` only compresses one file at a time on its own. To bundle multiple files into a single .cab, you hand it a .ddf (Diamond Directive File), which is just a plain text script that tells `makecab` its settings and listing every file to include. So I make that text file first, then point `makecab` at it.
+
+12. Create a `.ddf` file:
+* In Notepad++ type:
+```
+.OPTION EXPLICIT
+.Set CabinetNameTemplate=enum_cab.cab
+.Set DiskDirectory1=C:\temp
+.Set Cabinet=on
+.Set Compress=on
+C:\temp\01_user_groups_privs.txt
+C:\temp\02_processes.txt
+C:\temp\03_connections.txt
+C:\temp\04_services.txt
+C:\temp\05_local_users.txt
+C:\temp\06_local_groups.txt
+C:\temp\07_admins.txt
+C:\temp\08_network_config.txt
+C:\temp\09_firewall.txt
+C:\temp\10_arp.txt
+C:\temp\11_smb_sessions.txt
+C:\temp\12_systeminfo.txt
+C:\temp\13_drivers.txt
+C:\temp\14_scheduled_tasks.txt
+C:\temp\15_patches.txt
+C:\temp\16_password_policy.txt
+C:\temp\17_routing_table.txt
+```
+
+13. Save it as **enum.ddf** to my **C:\temp** folder:
+* Ensure to change the file type to: **All Files** / Not a text (.txt) document
+* Looks like:
+<img width="716" height="663" alt="image" src="https://github.com/user-attachments/assets/35f279d5-85e0-417f-b5aa-fb9b287b5242" />
+
+14. Run `makecab`in Cmmmand Prompt:
+```
+cd C:\temp
+```
+
+```
+makecab /f enum.ddf
+```
+
+15. Confirm it Worked:
+* Ensure the cab exists:
+```
+dir C:\temp\enum_cab.cab
+```
+
+* Output Screenshot:
+
+
+#### One heads-up:
+##### `makecab` sometimes leaves behind two junk files in the folder, `setup.inf` and `setup.rpt`. They're harmless reporting leftovers that can be ignored or deleted.
+```
+del C:\temp\setup.inf C:\temp\setup.rpt
+```
+
