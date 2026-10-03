@@ -357,4 +357,4 @@ sysinfo
 ***
 
 ### Part B: File Exfiltration
-1. 
+1. 5
