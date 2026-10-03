@@ -354,5 +354,7 @@ sysinfo
 * Output Screenshot:
 <img width="508" height="186" alt="image" src="https://github.com/user-attachments/assets/7ea6b512-1af4-4c79-a302-dbc9d334427d" />
 
+***
+
 ### Part B: File Exfiltration
 1. 
