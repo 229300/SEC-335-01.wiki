@@ -405,5 +405,35 @@ sudo apt update
 sudo apt install p7zip-full cabextract unzip -y
 ```
 
+2. Decompress each archive:
+
+## Run these commands one at a time so each is clearly visible in the recording:
+```
+7z x enum_7z.7z
+```
+
+* `7z x` means: Extract with full paths. This one will prompt for the password I set during Task 1:
+* Password: **Sec335**
+
+
+```
+tar -xvf enum_tar.tar
+```
+* `-x` means: Extract, `-v` verbose so it lists each file as it goes, `-f` points at the file.
+
+
+```
+unzip enum_zip.zip
+```
+
+```
+cabextract enum_cab.cab
+```
+
+
+```
+cat 01_user_groups_privs.txt
+```
+
 
 
