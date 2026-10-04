@@ -357,4 +357,39 @@ sysinfo
 ***
 
 ### Part B: File Exfiltration
-1. 5
+1. Find out where files will land on Kali. Meterpreter has a "local" working directory, meaning the Kali side. Check it:
+```
+lpwd
+```
+* Output Screenshot:
+<img width="194" height="61" alt="image" src="https://github.com/user-attachments/assets/d500fd2f-f3a1-46d2-a12f-5889b8a20260" />
+
+2. Go to the archives and download each one
+```
+cd C:\\temp
+```
+#### The double backslashes in C:\\temp are necessary because Meterpreter treats a single backslash as an escape character.
+* Type each 1 by 1 to Download:
+```
+download enum_7z.7z
+```
+```
+download enum_tar.tar
+```
+```
+download enum_zip.zip
+```
+```
+download enum_cab.cab
+```
+* Output Screenshot:
+<img width="700" height="440" alt="image" src="https://github.com/user-attachments/assets/a8c47045-4a84-4adb-a2a5-7319c668074c" />
+
+3. Verify on the Kali side in a New Terminal:
+```
+ls -la
+```
+* I want to see 4 archives present with accurate byte sizes:
+<img width="714" height="489" alt="image" src="https://github.com/user-attachments/assets/e550e872-91b0-4831-bb6f-b2c1ea21d7bc" />
+
+
