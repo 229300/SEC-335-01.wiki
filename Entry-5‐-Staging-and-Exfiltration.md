@@ -392,4 +392,18 @@ ls -la
 * I want to see 4 archives present with accurate byte sizes:
 <img width="714" height="489" alt="image" src="https://github.com/user-attachments/assets/e550e872-91b0-4831-bb6f-b2c1ea21d7bc" />
 
+## Task 3: Archive Decompression and Verification
+#### Objective: Decompress each archive on Linux and verify data integrity.
+##### Concept: I've got 4 archives sitting on Kali, and now I must prove the data survived the trip intact. Compression and Exfiltration are worthless to an attacker if the files come out corrupted, so this task is about unpacking each one and confirming the contents are readable and unchanged.
+##### Quick concept on why 4 different commands: Each archive format is a different container, so each needs its matching tool to open it. A `.zip` opener can't read a `.7z` and so on. That's all the 4 commands below are, the right key for each lock.
+
+1. Make sure the unpackers are installed in a fresh Kali terminal:
+```
+sudo apt update
+```
+```
+sudo apt install p7zip-full cabextract unzip -y
+```
+
+
 
