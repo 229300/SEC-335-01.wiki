@@ -426,11 +426,14 @@ tar -xvf enum_tar.tar
 unzip enum_zip.zip
 ```
 
+* Unpacks the zip and lists what it writes
+
 ```
 cabextract enum_cab.cab
 ```
+* Pulls the files out of the cab
 
-
+3. Verify the content is readable:
 ```
 cat 01_user_groups_privs.txt
 ```
