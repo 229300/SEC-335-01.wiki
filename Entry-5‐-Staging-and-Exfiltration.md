@@ -447,7 +447,7 @@ cat 01_user_groups_privs.txt
 
 ## Before clicking the link for my video!
 ## Look at this Screenshot:
-<img width="1416" height="1529" alt="image" src="https://github.com/user-attachments/assets/7bb371eb-41c9-4bb7-ae6d-38d2fbd0d210" />
+<img width="708" height="764.5" alt="image" src="https://github.com/user-attachments/assets/7bb371eb-41c9-4bb7-ae6d-38d2fbd0d210" />
 
 
 ### Tech Journal Submission:
@@ -455,7 +455,7 @@ cat 01_user_groups_privs.txt
 )
 
 * Verification that at least one file from each archive is readable and matches the original: 
-<img width="697.5" height="374" alt="image" src="https://github.com/user-attachments/assets/6153b9db-1abe-4e8c-9740-1385c242f233" />
+<img width="1395" height="748" alt="image" src="https://github.com/user-attachments/assets/6153b9db-1abe-4e8c-9740-1385c242f233" />
 
 ### Questions to Answer:
 
