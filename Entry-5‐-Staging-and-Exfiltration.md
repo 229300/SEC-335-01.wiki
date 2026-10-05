@@ -462,3 +462,11 @@ cat 01_user_groups_privs.txt
 * The smallest file was `enum_7z.7z` produced by the `7-Zip` archive format.
 2. Which compression tool was easiest to use?
 * `Compress-Archive` on PowerShell because it was a simple command with little setup.
+
+***
+
+## Task 4: Non-Standard Protocol Exfiltration
+#### Objective: Exfiltrate data using protocols not typically used for file transfer.
+##### Standard exfiltration over HTTP or Meterpreter's download channel can be detected by monitoring outbound connections to unusual ports or IPs. Non-standard protocol exfiltration hides data in traffic that firewalls and IDS systems typically allow.
+
+<img width="560.5" height="393" alt="image" src="https://github.com/user-attachments/assets/a55dbfc1-fce5-4412-ba3d-065c5f597017" />
