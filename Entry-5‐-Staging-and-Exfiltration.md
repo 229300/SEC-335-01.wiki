@@ -425,7 +425,7 @@ tar -xvf enum_tar.tar
 ```
 unzip enum_zip.zip
 ```
-
+* When prompted select: **[A]**
 * Unpacks the zip and lists what it writes
 
 ```
