@@ -438,7 +438,15 @@ cabextract enum_cab.cab
 cat 01_user_groups_privs.txt
 ```
 
-* Video showing each Decompression:[Decompression Video Link](https://share.icloud.com/photos/012Sv5g7aq7yyedsivKTEttxA
+***
+
+## Before clicking the link for my video!
+## Look at this Screenshot:
+<img width="1416" height="1529" alt="image" src="https://github.com/user-attachments/assets/7bb371eb-41c9-4bb7-ae6d-38d2fbd0d210" />
+
+
+### Tech Journal Submission:
+* Video showing each Decompression: [Decompression Video Link](https://share.icloud.com/photos/012Sv5g7aq7yyedsivKTEttxA
 )
 
 * Verification that at least one file from each archive is readable and matches the original: 
