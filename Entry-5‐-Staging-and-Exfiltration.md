@@ -443,7 +443,6 @@ cabextract enum_cab.cab
 cat 01_user_groups_privs.txt
 ```
 
-***
 
 ## Before clicking the link for my video!
 ## Look at this Screenshot:
