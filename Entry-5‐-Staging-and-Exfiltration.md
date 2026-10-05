@@ -470,3 +470,11 @@ cat 01_user_groups_privs.txt
 ##### Standard exfiltration over HTTP or Meterpreter's download channel can be detected by monitoring outbound connections to unusual ports or IPs. Non-standard protocol exfiltration hides data in traffic that firewalls and IDS systems typically allow.
 
 <img width="560.5" height="393" alt="image" src="https://github.com/user-attachments/assets/a55dbfc1-fce5-4412-ba3d-065c5f597017" />
+
+### My Task:
+1. Research two non-standard exfiltration methods (choose from ICMP, DNS, SMTP, or others)
+2. Set up the tools on your C2 server - the tools may already be on Kali like dnscat2
+3. Exfiltrate one of your archives from the Windows VM to your Kali server using each method
+4. Decompress the exfiltrated archive and verify the contents are readable by showing the contents of 1 file
+
+
