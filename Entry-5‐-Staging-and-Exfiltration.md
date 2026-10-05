@@ -455,7 +455,7 @@ cat 01_user_groups_privs.txt
 )
 
 * Verification that at least one file from each archive is readable and matches the original: 
-<img width="1395" height="748" alt="image" src="https://github.com/user-attachments/assets/6153b9db-1abe-4e8c-9740-1385c242f233" />
+<img width="697.5" height="374" alt="image" src="https://github.com/user-attachments/assets/6153b9db-1abe-4e8c-9740-1385c242f233" />
 
 ### Questions to Answer:
 
