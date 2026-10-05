@@ -438,5 +438,15 @@ cabextract enum_cab.cab
 cat 01_user_groups_privs.txt
 ```
 
+* Video showing each Decompression:[Decompression Video Link](https://share.icloud.com/photos/012Sv5g7aq7yyedsivKTEttxA
+)
 
+* Verification that at least one file from each archive is readable and matches the original: 
+<img width="1395" height="748" alt="image" src="https://github.com/user-attachments/assets/6153b9db-1abe-4e8c-9740-1385c242f233" />
 
+### Questions to Answer:
+
+1. Which archive format produced the smallest file?
+* The smallest file was `enum_7z.7z` produced by the `7-Zip` archive format.
+2. Which compression tool was easiest to use?
+* `Compress-Archive` on PowerShell because it was a simple command with little setup.
