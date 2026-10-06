@@ -51,22 +51,21 @@ Use your Windows 10 VM on Proxmox. You need standard user (champuser) and admini
 * Screenshots:
 <img width="1089" height="820" alt="image" src="https://github.com/user-attachments/assets/e8cca340-e928-4c20-8df0-2375f5d4e0ac" />
 
-* <img width="852" height="630" alt="image" src="https://github.com/user-attachments/assets/86ae78d9-76be-453a-ac76-4112635231e2" />
-
 * <img width="1091" height="701" alt="image" src="https://github.com/user-attachments/assets/c9a1c410-5cb5-4d06-bea2-1378a1529d55" />
-
-* <img width="646" height="477" alt="image" src="https://github.com/user-attachments/assets/d8383d6f-900b-43ca-a5a6-0f7204d4fd88" />
  
+
+2. Extract the file and double-click on the ‘install’ script. 
+ 
+* <img width="646" height="477" alt="image" src="https://github.com/user-attachments/assets/d8383d6f-900b-43ca-a5a6-0f7204d4fd88" />
+
+3. Wait for the install to finish. When it completes, it will have installed Microsoft Word.  
+
 * <img width="1348" height="709" alt="image" src="https://github.com/user-attachments/assets/7a6e2880-82a1-457e-b36c-5c5d78c3dd54" />
 
 * <img width="1077" height="688" alt="image" src="https://github.com/user-attachments/assets/a993de26-15aa-47d4-85db-b716086a12a8" />
 
+* <img width="1418" height="1058" alt="image" src="https://github.com/user-attachments/assets/d99a45ae-6e87-4ab8-aabd-f7505a0fd4a5" />
 
-
-    
-2. Extract the file and double-click on the ‘install’ script.  
-     
-3. Wait for the install to finish. When it completes, it will have installed Microsoft Word.  
 4. Ensure Metasploit Framework is installed on your Kali/attack VM  
 5. Have network connectivity between your attack VM and the Windows 10 target  
 6. Perform all tasks as **champuser** unless otherwise specified
