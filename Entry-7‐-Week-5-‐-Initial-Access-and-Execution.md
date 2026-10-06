@@ -98,18 +98,18 @@ New-NetFirewallRule -DisplayName "Allow Kali IP Through" -Protocol ICMPv4 -IcmpT
 
 # Tasks
 
-### **Task 1: Macro Creation and Delivery (25 points)**
+## **Task 1: Macro Creation and Delivery (25 points)**
 
-**Objective:** Create a malicious macro in Microsoft Word that downloads and executes a payload, demonstrating the technique threat actors use in phishing campaigns.
+#### **Objective:** Create a malicious macro in Microsoft Word that downloads and executes a payload, demonstrating the technique threat actors use in phishing campaigns.
 
-| ⚠️ **NOTE** |
+| ⚠️ **NOTE** ⚠️|
 | :--- |
 | This task demonstrates how macro-based phishing attacks work. The macro you create will download one of the exes from your Metasploit handler and execute it. This is the same technique used by advanced persistent threat groups in targeted attacks. |
 
-**Steps:**
+### **Steps:**
 
 1. Open Word and navigate to **View \> Macros \> View Macros**  
-2. Enter "AutoOpen" as the Macro Name and click **Create**
+2. Enter **"AutoOpen"** as the Macro Name and click **Create**
 
 <img width="1121" height="850" alt="image" src="https://github.com/user-attachments/assets/dd98b078-4a9c-436d-89a6-443a05d6cb04" />
 
@@ -176,27 +176,27 @@ ErrHandler:
 End Sub
 ```
 
-4. Replace the placeholder IP address (**YOUR\_ACTUAL\_IP**) with the IP address of your attack VM  
+4. Replace the placeholder IP address (**YOUR\_ACTUAL\_IP**) with the IP address of your attack VM: `10.0.17.25`  
 5. Set up your Metasploit listener to receive the connection  
 6. Click the **Play button** in the VBA editor to execute the macro  
 7. Verify that a shell session is established in Metasploit  
 8. Kill the Metasploit session and restart the listener for subsequent tasks
 
-| Important |
+| ⚠️ Important ⚠️ |
 | :---- |
 | The macro code includes error checking and placeholder validation for lab safety. In a real attack, these safety checks would not be present. The macro downloads a **.exe** file via HTTP, saves it to the user's Documents folder, and executes it using **Shell**. |
 
-| Tech Journal Submission |
+| ⚠️ Tech Journal Submission ⚠️ |
 | :---- |
 | Submit the following:  (1) a video showing the VBA editor with your macro code being pasted,  (2) a video of the macro executing and the download occurring,  (3) a video of the Meterpreter session being established in Metasploit,  (4) an explanation of how this macro achieves code execution, and  (5) the MITRE ATT\&CK technique ID.  **Questions to Answer:**  Why is the "AutoOpen" macro name significant?  What defensive measures can organizations implement to block macro-based attacks? |
 
 ---
 
-### **Task 2: Backdoor an Executable (25 points)**
+## **Task 2: Backdoor an Executable (25 points)**
 
 **Objective:** Add a backdoor to a legitimate Windows program that you’d use on a day-to-day basis , demonstrating how supply chain attacks and trojanized software can be used to maintain covert access.
 
-| NOTE |
+|⚠️ NOTE ⚠️|
 | :---- |
 | Backdooring an executable involves embedding a malicious payload into a legitimate program. When the user runs the program, the original functionality works normally while the backdoor executes silently in the background. This technique is commonly observed in supply chain compromises. |
 
@@ -211,21 +211,21 @@ End Sub
 7. Verify that the original program still functions normally for the end user  
 8. Kill the session and restart the listener for subsequent tasks
 
-| Important |
+| ⚠️ Important ⚠️ |
 | :---- |
 | Ensure you test that the backdoored application still works as expected. This demonstrates the risk that users could be unaware that executing a normal-looking application has granted an attacker remote access to their system. |
 
-| Tech Journal Submission |
+| ⚠️ Tech Journal Submission ⚠️ |
 | :---- |
 | Submit a video showing: the Metasploit commands used to embed the payload,  the Meterpreter session being established when executing the backdoored program,  the original program still functions correctly (for example, if you backdoor putty, then show that it can still connect to an SSH server).  an explanation of how this technique achieves persistence and evasion, and  the MITRE ATT\&CK technique ID.  **Questions to Answer:**  Why is it difficult for antivirus software to detect backdoored executables?  How could an attacker distribute a backdoored executable at scale? What is the risk of using unsigned or unverified software from third-party sources? |
 
 ---
 
-### **Task 3: Credential-Based Lateral Movement with PSExec (25 points)**
+## **Task 3: Credential-Based Lateral Movement with PSExec (25 points)**
 
 **Objective:** Use stolen credentials with Metasploit's PSExec module to gain remote access to the target system and enumerate it using Meterpreter.
 
-| NOTE |
+| ⚠️ NOTE ⚠️ |
 | :---- |
 | PSExec is a legitimate Sysinternals tool for remote command execution. Metasploit's PSExec module leverages SMB authentication to deploy a Meterpreter session, mimicking lateral movement techniques used by threat actors who have harvested credentials. |
 
@@ -253,21 +253,21 @@ End Sub
     - netstat \-an  
     - 5 additional enumeration commands of your choice
 
-| Important |
+| ⚠️ Important ⚠️ |
 | :---- |
 | Using **reverse\_https** instead of **reverse\_tcp** is significant because HTTPS traffic blends with normal web browsing and is less likely to be flagged by network monitoring tools. The non-default port selection demonstrates operational awareness, as port 4444 is a well-known indicator of Metasploit activity. |
 
-| Tech Journal Submission |
+| ⚠️ Tech Journal Submission ⚠️ |
 | :---- |
 | Submit the following for each of the 9 commands:  (1) the exact command you ran,  (2) a video clip of YOUR enumeration executions,  (3) an explanation paragraph describing what the output reveals to an attacker (4) the MITRE ATT\&CK technique ID. Also submit: a video of the PSExec module execution establishing the session, and a video of the screenshare module showing the Windows 10 desktop.   **Questions to Answer:**  Why would you use **reverse\_https** instead of **reverse\_tcp**?  Why is using a non-default port important for operational security?  Which of the 9 enumeration commands revealed the most valuable information for lateral movement and why?  How does the **getuid** output confirm the stolen credential attack was successful? |
 
 ---
 
-### **Task 4: RDP as Initial Access (25 points)**
+## **Task 4: RDP as Initial Access (25 points)**
 
 **Objective:** Enable Remote Desktop Protocol on the target system and establish a graphical remote session using compromised credentials, demonstrating how attackers use RDP for hands-on-keyboard access and lateral movement.
 
-| NOTE |
+|⚠️ NOTE ⚠️|
 | :---- |
 | RDP is one of the most commonly abused remote access protocols. While primarily documented as a lateral movement technique (T1021.001), threat actors also leverage stolen credentials for RDP-based initial access. Groups such as Scattered Spider and LAPSUS\$ have used compromised credentials to authenticate via RDP for interactive, graphical access. Unlike command-line tools, RDP sessions appear similar to legitimate remote administration activity. |
 
@@ -285,7 +285,7 @@ End Sub
 3. Verify successful connection by viewing the Windows desktop remotely  
 4. Record the entire RDP session from connection to logout of the RDP session
 
-| Tech Journal Submission |
+|⚠️ Tech Journal Submission ⚠️|
 | :---- |
 | Submit the following:  (1) a video of the RDP client connection command from the attack VM through to the desktop appearing with a brief exploration of the remote desktop to prove interactive access,  (2) an explanation of how RDP is used by threat actors for initial access and lateral movement, and  (3) the MITRE ATT\&CK technique ID.  **Questions to Answer:** How does an RDP session differ from a Meterpreter session in terms of attacker capabilities? Why is RDP a preferred method for attackers who want to interact with a graphical environment?  What network monitoring indicators would suggest unauthorized RDP access? How can organizations restrict RDP access to reduce the attack surface? |
 
