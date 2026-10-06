@@ -68,7 +68,21 @@ Use your Windows 10 VM on Proxmox. You need standard user (champuser) and admini
 
 4. Ensure Metasploit Framework is installed on your Kali/attack VM  
 
-5. Have network connectivity between your attack VM and the Windows 10 target  
+5. Have network connectivity between your attack VM and the Windows 10 target
+* I could ping my Kali VM from Windows but not the other way around.
+* So I have to edit my Windows Firewall Rules via Admin PowerShell
+* Command:
+```
+New-NetFirewallRule -DisplayName "Allow Kali IP Through" -Protocol ICMPv4 -IcmpType 8 -Direction Inbound -Action Allow -RemoteAddress 10.0.17.25
+``` 
+
+* Output Screenshots:
+<img width="1199" height="892" alt="image" src="https://github.com/user-attachments/assets/c019bac1-adc0-438e-88b9-3b84d7780114" />
+
+<img width="609" height="395" alt="image" src="https://github.com/user-attachments/assets/f1d0096d-e918-465a-80b5-6d3bc18ea768" />
+
+
+
 6. Perform all tasks as **champuser** unless otherwise specified
 
 ***
