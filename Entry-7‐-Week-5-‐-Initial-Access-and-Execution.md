@@ -49,9 +49,9 @@ Use your Windows 10 VM on Proxmox. You need standard user (champuser) and admini
    [https\://tinyurl.com/2wfxfyb5](https://tinyurl.com/2wfxfyb5)
 
 * Screenshots:
-<img width="1089" height="820" alt="image" src="https://github.com/user-attachments/assets/e8cca340-e928-4c20-8df0-2375f5d4e0ac" />
+<img width="544.5" height="410" alt="image" src="https://github.com/user-attachments/assets/e8cca340-e928-4c20-8df0-2375f5d4e0ac" />
 
-* <img width="1091" height="701" alt="image" src="https://github.com/user-attachments/assets/c9a1c410-5cb5-4d06-bea2-1378a1529d55" />
+* <img width="545.5" height="350.5" alt="image" src="https://github.com/user-attachments/assets/c9a1c410-5cb5-4d06-bea2-1378a1529d55" />
  
 
 2. Extract the file and double-click on the ‘install’ script. 
@@ -60,11 +60,11 @@ Use your Windows 10 VM on Proxmox. You need standard user (champuser) and admini
 
 3. Wait for the install to finish. When it completes, it will have installed Microsoft Word.  
 
-* <img width="1348" height="709" alt="image" src="https://github.com/user-attachments/assets/7a6e2880-82a1-457e-b36c-5c5d78c3dd54" />
+* <img width="674" height="354.5" alt="image" src="https://github.com/user-attachments/assets/7a6e2880-82a1-457e-b36c-5c5d78c3dd54" />
 
-* <img width="1077" height="688" alt="image" src="https://github.com/user-attachments/assets/a993de26-15aa-47d4-85db-b716086a12a8" />
+* <img width="538.5" height="344" alt="image" src="https://github.com/user-attachments/assets/a993de26-15aa-47d4-85db-b716086a12a8" />
 
-* <img width="1418" height="1058" alt="image" src="https://github.com/user-attachments/assets/d99a45ae-6e87-4ab8-aabd-f7505a0fd4a5" />
+* <img width="709" height="529" alt="image" src="https://github.com/user-attachments/assets/d99a45ae-6e87-4ab8-aabd-f7505a0fd4a5" />
 
 4. Ensure Metasploit Framework is installed on your Kali/attack VM
 * Confirm Metasploit is installed in a fresh terminal
@@ -84,7 +84,7 @@ New-NetFirewallRule -DisplayName "Allow Kali IP Through" -Protocol ICMPv4 -IcmpT
 ``` 
 
 * Output Screenshots:
-<img width="1199" height="892" alt="image" src="https://github.com/user-attachments/assets/c019bac1-adc0-438e-88b9-3b84d7780114" />
+<img width="599.5" height="446" alt="image" src="https://github.com/user-attachments/assets/c019bac1-adc0-438e-88b9-3b84d7780114" />
 
 <img width="609" height="395" alt="image" src="https://github.com/user-attachments/assets/f1d0096d-e918-465a-80b5-6d3bc18ea768" />
 
