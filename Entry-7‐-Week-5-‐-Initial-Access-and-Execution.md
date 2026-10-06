@@ -67,6 +67,7 @@ Use your Windows 10 VM on Proxmox. You need standard user (champuser) and admini
 * <img width="1418" height="1058" alt="image" src="https://github.com/user-attachments/assets/d99a45ae-6e87-4ab8-aabd-f7505a0fd4a5" />
 
 4. Ensure Metasploit Framework is installed on your Kali/attack VM  
+
 5. Have network connectivity between your attack VM and the Windows 10 target  
 6. Perform all tasks as **champuser** unless otherwise specified
 
