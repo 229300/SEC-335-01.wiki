@@ -113,6 +113,11 @@ New-NetFirewallRule -DisplayName "Allow Kali IP Through" -Protocol ICMPv4 -IcmpT
 
 <img width="1121" height="850" alt="image" src="https://github.com/user-attachments/assets/dd98b078-4a9c-436d-89a6-443a05d6cb04" />
 
+* Screenshot:
+<img width="617" height="496" alt="image" src="https://github.com/user-attachments/assets/0b23e3a3-f955-4575-b6e2-a14c5a6311db" />
+
+
+
 3. In the VBA editor, delete the default content and paste the provided macro code
 
 <img width="1124" height="827" alt="image" src="https://github.com/user-attachments/assets/8808951e-96d2-4594-994b-3a9db54dc174" />
