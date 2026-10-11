@@ -215,7 +215,10 @@ exploit
 
 
 6. Click the **Play button** in the VBA editor to execute the macro  
-7. Verify that a shell session is established in Metasploit  
+7. Verify that a shell session is established in Metasploit
+* Screenshot: 
+<img width="707" height="567" alt="image" src="https://github.com/user-attachments/assets/85cc4182-f84c-4f6d-94fe-a88491409775" />
+
 8. Kill the Metasploit session and restart the listener for subsequent tasks
 
 | ⚠️ Important ⚠️ |
@@ -232,10 +235,23 @@ exploit
 3. a video of the Meterpreter session being established in Metasploit
 * Video: [Video 3](https://share.icloud.com/photos/030OBcqtj_dx5IQrFOwAtCdEg)  
 4. an explanation of how this macro achieves code execution:
-  
+#### Complex: The macro is written in VBA and named AutoOpen, which Word treats as an automatic entry point: it runs on its own the moment the document opens and macros are allowed, with no further clicks from the victim. Once it fires, it creates an MSXML2.XMLHTTP object and makes an HTTP GET to the attacker's URL, pulls back the raw bytes of the executable, and uses an ADODB.Stream object to write those bytes to disk at %USERPROFILE%\Documents\launcher.exe. It then creates a WScript.Shell object and calls .Run with cmd /c to launch that file, using a hidden window and a non-blocking call so nothing visibly pops up for the user. So the chain is: document opens, macro auto-triggers, remote binary is downloaded, written to disk, and executed silently. The "execution" the victim performs is simply opening a Word file; the macro is what bridges that harmless-looking action to running an arbitrary program.
+#### Simple: The macro is written in VBA and named AutoOpen, which means it runs automatically when the Word document is opened and macros are enabled. It downloads an executable file from the attacker's URL and saves it as launcher.exe in the user's Documents folder. It then uses WScript.Shell to run the file in the background without showing a window to the user. In simple terms, the process is: the user opens a Word document, the macro runs automatically, downloads a file, saves it to the computer, and launches it silently. The user only needs to open the document, while the macro handles the rest without making it obvious that a program is running.
 5. the MITRE ATT\&CK technique ID.
+#### The execution itself maps to T1059.005 (Command and Scripting Interpreter: Visual Basic), because it's VBA (Visual Basic for Applications) doing the work. That pairs with T1204.002 (User Execution: Malicious File) for the victim opening the document, and the delivery sits under T1566.001 (Phishing: Spearphishing Attachment).
 
-**Questions to Answer:**  Why is the "AutoOpen" macro name significant?  What defensive measures can organizations implement to block macro-based attacks? |
+**Questions to Answer:**  
+1. Why is the "AutoOpen" macro name significant? 
+#### `AutoOpen` is a reserved, special name in Word. Word automatically runs a procedure called `AutoOpen` as soon as the document is opened, so the attacker does not need the victim to find a button, run anything manually, or take any action beyond opening the file and allowing macros. That automatic-on-open behavior is exactly what makes it useful in phishing: the entire payload chain kicks off from the one thing a victim is socially engineered to do, which is open the attachment.
+2. What defensive measures can organizations implement to block macro-based attacks?
+* Block macros in Office files that came from the internet using the Group Policy setting "Block macros from running in Office files from the Internet," which keys off Mark of the Web. This stops the most common delivery path outright.
+* Disable macros by default and only allow digitally signed macros from trusted publishers.
+* Ensure Microsoft Defender Attack Surface Reduction rules are ON, especially "Block Win32 API calls from Office macros" and "Block Office applications from creating child processes," which would stop this macro from spawning cmd.
+* Filter email so macro-enabled attachments are stripped, flagged, or detonated in a sandbox before delivery.
+* Use application allowlisting (AppLocker or WDAC) so an unknown launcher.exe cannot run even if it lands on disk.
+
+
+ |
 
 ---
 
