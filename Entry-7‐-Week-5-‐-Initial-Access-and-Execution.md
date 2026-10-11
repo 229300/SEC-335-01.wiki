@@ -242,16 +242,13 @@ exploit
 
 **Questions to Answer:**  
 1. Why is the "AutoOpen" macro name significant? 
-#### `AutoOpen` is a reserved, special name in Word. Word automatically runs a procedure called `AutoOpen` as soon as the document is opened, so the attacker does not need the victim to find a button, run anything manually, or take any action beyond opening the file and allowing macros. That automatic-on-open behavior is exactly what makes it useful in phishing: the entire payload chain kicks off from the one thing a victim is socially engineered to do, which is open the attachment.
+#### `AutoOpen` is a reserved name in Microsoft Word. Word automatically runs a procedure called `AutoOpen` as soon as the document is opened, so the attacker does not need the victim to find a button, run anything manually, or take any action beyond opening the file and allowing macros. That automatic-on-open behavior is exactly what makes it useful in phishing: the entire payload chain kicks off from the one thing a victim is socially engineered to do, which is open the attachment.
 2. What defensive measures can organizations implement to block macro-based attacks?
 * Block macros in Office files that came from the internet using the Group Policy setting "Block macros from running in Office files from the Internet," which keys off Mark of the Web. This stops the most common delivery path outright.
 * Disable macros by default and only allow digitally signed macros from trusted publishers.
 * Ensure Microsoft Defender Attack Surface Reduction rules are ON, especially "Block Win32 API calls from Office macros" and "Block Office applications from creating child processes," which would stop this macro from spawning cmd.
 * Filter email so macro-enabled attachments are stripped, flagged, or detonated in a sandbox before delivery.
-* Use application allowlisting (AppLocker or WDAC) so an unknown launcher.exe cannot run even if it lands on disk.
-
-
- |
+* Use application allowlisting (AppLocker or WDAC) so an unknown launcher.exe cannot run even if it lands on disk. |
 
 ---
 
