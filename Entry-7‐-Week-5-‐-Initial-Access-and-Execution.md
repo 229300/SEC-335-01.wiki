@@ -248,19 +248,21 @@ exploit
 * Disable macros by default and only allow digitally signed macros from trusted publishers.
 * Ensure Microsoft Defender Attack Surface Reduction rules are ON, especially "Block Win32 API calls from Office macros" and "Block Office applications from creating child processes," which would stop this macro from spawning cmd.
 * Filter email so macro-enabled attachments are stripped, flagged, or detonated in a sandbox before delivery.
-* Use application allowlisting (AppLocker or WDAC) so an unknown launcher.exe cannot run even if it lands on disk. |
+* Use application allowlisting (AppLocker or WDAC) so an unknown launcher.exe cannot run even if it lands on disk. 
 
----
+
+***
+
 
 ## **Task 2: Backdoor an Executable (25 points)**
 
-**Objective:** Add a backdoor to a legitimate Windows program that you’d use on a day-to-day basis , demonstrating how supply chain attacks and trojanized software can be used to maintain covert access.
+#### **Objective:** Add a backdoor to a legitimate Windows program that you’d use on a day-to-day basis, demonstrating how supply chain attacks and trojanized software can be used to maintain covert access.
 
 |⚠️ NOTE ⚠️|
 | :---- |
 | Backdooring an executable involves embedding a malicious payload into a legitimate program. When the user runs the program, the original functionality works normally while the backdoor executes silently in the background. This technique is commonly observed in supply chain compromises. |
 
-**Steps:**
+### **Steps:**
 
 1. Download several legitimate Windows executables you would use regularly (e.g., PuTTY, WinSCP, or apps from PortableApps.com)  
 2. Locate a resource on backdooring EXE files with msfvenom to understand the technique  
