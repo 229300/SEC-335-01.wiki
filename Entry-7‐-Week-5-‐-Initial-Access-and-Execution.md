@@ -235,8 +235,11 @@ exploit
 3. a video of the Meterpreter session being established in Metasploit
 * Video: [Video 3](https://share.icloud.com/photos/030OBcqtj_dx5IQrFOwAtCdEg)  
 4. an explanation of how this macro achieves code execution:
+
 #### Complex: The macro is written in VBA and named AutoOpen, which Word treats as an automatic entry point: it runs on its own the moment the document opens and macros are allowed, with no further clicks from the victim. Once it fires, it creates an MSXML2.XMLHTTP object and makes an HTTP GET to the attacker's URL, pulls back the raw bytes of the executable, and uses an ADODB.Stream object to write those bytes to disk at %USERPROFILE%\Documents\launcher.exe. It then creates a WScript.Shell object and calls .Run with cmd /c to launch that file, using a hidden window and a non-blocking call so nothing visibly pops up for the user. So the chain is: document opens, macro auto-triggers, remote binary is downloaded, written to disk, and executed silently. The "execution" the victim performs is simply opening a Word file; the macro is what bridges that harmless-looking action to running an arbitrary program.
+
 #### Simple: The macro is written in VBA and named AutoOpen, which means it runs automatically when the Word document is opened and macros are enabled. It downloads an executable file from the attacker's URL and saves it as launcher.exe in the user's Documents folder. It then uses WScript.Shell to run the file in the background without showing a window to the user. In simple terms, the process is: the user opens a Word document, the macro runs automatically, downloads a file, saves it to the computer, and launches it silently. The user only needs to open the document, while the macro handles the rest without making it obvious that a program is running.
+
 5. the MITRE ATT\&CK technique ID.
 #### The execution itself maps to T1059.005 (Command and Scripting Interpreter: Visual Basic), because it's VBA (Visual Basic for Applications) doing the work. That pairs with T1204.002 (User Execution: Malicious File) for the victim opening the document, and the delivery sits under T1566.001 (Phishing: Spearphishing Attachment).
 
@@ -279,7 +282,17 @@ exploit
 
 | ⚠️ Tech Journal Submission ⚠️ |
 | :---- |
-| Submit a video showing: the Metasploit commands used to embed the payload,  the Meterpreter session being established when executing the backdoored program,  the original program still functions correctly (for example, if you backdoor putty, then show that it can still connect to an SSH server).  an explanation of how this technique achieves persistence and evasion, and  the MITRE ATT\&CK technique ID.  **Questions to Answer:**  Why is it difficult for antivirus software to detect backdoored executables?  How could an attacker distribute a backdoored executable at scale? What is the risk of using unsigned or unverified software from third-party sources? |
+| 1. Submit a video showing: 
+| - The Metasploit commands used to embed the payload:  
+| - The Meterpreter session being established when executing the backdoored program:
+| - The original program still functions correctly (for example, if you backdoor putty, then show that it can still connect to an SSH server):  
+| 2. An explanation of how this technique achieves persistence and evasion:
+| 3. The MITRE ATT\&CK technique ID:  
+
+**Questions to Answer:**  
+1. Why is it difficult for antivirus software to detect backdoored executables?
+2. How could an attacker distribute a backdoored executable at scale? 
+3. What is the risk of using unsigned or unverified software from third-party sources? 
 
 ---
 
