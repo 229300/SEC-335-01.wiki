@@ -231,8 +231,9 @@ exploit
 * Video: [Video 2](https://www.icloud.com/photos/#/icloudlinks/0dfDJ9vVqSRahMMP4VCmlylMg/)  
 3. a video of the Meterpreter session being established in Metasploit
 * Video: [Video 3](https://share.icloud.com/photos/030OBcqtj_dx5IQrFOwAtCdEg)  
-4. an explanation of how this macro achieves code execution, and  
-5. the MITRE ATT\&CK technique ID.  
+4. an explanation of how this macro achieves code execution:
+  
+5. the MITRE ATT\&CK technique ID.
 
 **Questions to Answer:**  Why is the "AutoOpen" macro name significant?  What defensive measures can organizations implement to block macro-based attacks? |
 
