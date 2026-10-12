@@ -300,6 +300,29 @@ ping -c3 google.com
 * **ping -c3 google.com → fails with “name resolution” → DNS is broken.**
 * **ping -c3 8.8.8.8 → works → I do have a route to the internet.**
 
+#### To fix this I have to point Kali to a different server:
+* First I'm going to check what's there now:
+```
+cat /etc/resolv.conf
+```
+* Since I'd rather not lose internal resolution even briefly, I'm going to **append** instead of replace so both servers are available
+* Command:
+```
+echo -e "search cyber.local\nnameserver 10.0.17.2\nnameserver 8.8.8.8" | sudo tee /etc/resolv.conf
+```
+
+* Output Screenshot:
+<img width="847" height="347" alt="image" src="https://github.com/user-attachments/assets/3e61bc63-aada-4109-ab76-67f987dd30e8" />
+
+
+#### Retry wget command (using `sudo` this time to avoid `Permission Denial`):
+* Output Screenshot:
+<img width="869" height="773" alt="image" src="https://github.com/user-attachments/assets/1fbbea38-51bf-442b-a2a4-67b5ab46d7bb" />
+
+#### Back on track:
+* Next, we use `msfvenom` to inject a `meterpreter` reverse payload into our executable, encode it 3 times using `shikata_ga_nai` and save the backdoored file into our webroot directory
+
+
 
 4. Set up your Metasploit listener to receive the connection  
 5. Execute the backdoored program on your Windows 10 VM  
