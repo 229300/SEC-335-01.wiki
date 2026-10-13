@@ -274,7 +274,7 @@ exploit
 * Resource 3: [Metasploit Unleashed: msfvenom (OffSec)](https://www.offsec.com/metasploit-unleashed/msfvenom/)
 3. Use msfvenom to embed a Meterpreter payload into the executable:
 * Change directories to `/var/www` and download the legitimate executable, in this case, the popular PuTTY client:
-* Command via [Link 1](https://www.offsec.com/metasploit-unleashed/backdooring-exe-files/):
+* Command via [Resource 1](https://www.offsec.com/metasploit-unleashed/backdooring-exe-files/):
 ```
 wget http://the.earth.li/~sgtatham/putty/latest/x86/putty.exe
 ```
