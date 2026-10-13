@@ -670,9 +670,12 @@ netstat -an | findstr 3389
 xfreerdp3 /v:10.0.17.50 /u:champuser '/p:Ch@mpl@1n!25'
 ```
 
-#### Initially, the command above didn't work due to the `!` in the password.  In an interactive bash shell, `!` triggers history expansion  `!25` meaning, **“paste in history command number 25.”** Command #25 in my history happened to be rm 01_user_groups_privs.txt.
-#### To fix this I added quotes around the password.
-2. Authenticate using the champuser credentials
+* Initially, the command above didn't work due to the `!` in the password.  In an interactive bash shell, `!` triggers history expansion  `!25` meaning, **“paste in history command number 25.”** Command #25 in my history happened to be rm 01_user_groups_privs.txt.
+* To fix this I added quotes around the password.
+* Output Screenshot:
+<img width="1500" height="899" alt="image" src="https://github.com/user-attachments/assets/a1612899-f2bf-4dc2-b42c-c3e510a53834" />
+
+2. Authenticate using the `champuser` credentials
 #### When prompted: Type `Y` to trust the certificate.
 3. Verify successful connection by viewing the Windows desktop remotely  
 4. Record the entire RDP session from connection to logout of the RDP session
@@ -680,7 +683,8 @@ xfreerdp3 /v:10.0.17.50 /u:champuser '/p:Ch@mpl@1n!25'
 |⚠️ Tech Journal Submission ⚠️|
 | :---- |
 | Submit the following:  
-| 1. a video of the RDP client connection command from the attack VM through to the desktop appearing with a brief exploration of the remote desktop to prove interactive access,  
+| 1. a video of the RDP client connection command from the attack VM through to the desktop appearing with a brief exploration of the remote desktop to prove interactive access:
+* YouTube Link:   
 | 2. an explanation of how RDP is used by threat actors for initial access and lateral movement, and  
 | 3. the MITRE ATT&CK technique ID.  
 
