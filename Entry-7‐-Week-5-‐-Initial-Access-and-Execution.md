@@ -684,9 +684,18 @@ xfreerdp3 /v:10.0.17.50 /u:champuser '/p:Ch@mpl@1n!25'
 | :---- |
 | Submit the following:  
 | 1. a video of the RDP client connection command from the attack VM through to the desktop appearing with a brief exploration of the remote desktop to prove interactive access:
-* YouTube Link:   
-| 2. an explanation of how RDP is used by threat actors for initial access and lateral movement, and  
+* YouTube Link: [Video of RDP Client Connection](https://youtu.be/W0qPXad3ZV4?si=Q7mbAyy-0GI9nWN-)
+
+| |
+| :---- |
+| 2. an explanation of how RDP is used by threat actors for initial access and lateral movement:
+
+*
+
+| |
+| :---- |
 | 3. the MITRE ATT&CK technique ID.  
+* 
 
 **Questions to Answer:** 
 1. How does an RDP session differ from a Meterpreter session in terms of attacker capabilities? 
