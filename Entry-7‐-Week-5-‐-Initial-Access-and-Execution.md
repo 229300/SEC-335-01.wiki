@@ -446,7 +446,12 @@ sudo systemctl enable --now ssh
 | 1. Submit a video showing: 
 | - The Metasploit commands used to embed the payload:  
 | - The Meterpreter session being established when executing the backdoored program:
-| - The original program still functions correctly (for example, if you backdoor putty, then show that it can still connect to an SSH server):  
+| - The original program still functions correctly (for example, if you backdoor putty, then show that it can still connect to an SSH server):
+
+Link: [text](url)
+
+| |
+| :---- |
 | 2. An explanation of how this technique achieves persistence and evasion:
 | 3. The MITRE ATT\&CK technique ID:  
 
