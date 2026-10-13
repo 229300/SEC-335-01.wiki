@@ -481,12 +481,13 @@ sudo systemctl enable --now ssh
 
 **Lab Setup:**
 
-* As **administrator**: these two prep steps just remove Windows protections that would otherwise block the lab. They aren’t part of the “attack". 
+As **administrator**: these two prep steps just remove Windows protections that would otherwise block the lab. They aren’t part of the “attack". 
+
 1. Ensure you have valid champuser credentials for the Windows 10 VM  
 2. Configure the Windows 10 VM to allow PSExec by adding the required registry key:
 
 ```
-REG ADD HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\system /v LocalAccountTokenFilterPolicy /t REG\_DWORD /d 1 /f  
+REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\system /v LocalAccountTokenFilterPolicy /t REG\_DWORD /d 1 /f  
 ```
 
 
