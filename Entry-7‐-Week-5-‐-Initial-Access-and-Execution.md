@@ -181,7 +181,7 @@ ErrHandler:
 End Sub
 ```
 
-4. Replace the placeholder IP address (**YOUR\_ACTUAL\_IP**) with the IP address of your attack VM: `10.0.17.25`  
+4. Replace the placeholder IP address (`YOUR\_ACTUAL\_IP`) with the IP address of your attack VM: `10.0.17.25`  
 5. Set up your Metasploit listener to receive the connection
 #### Ensure Real-Time Protection is off in Windows Defender 
 #### Two ports, two jobs:
