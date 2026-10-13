@@ -243,6 +243,8 @@ exploit
 5. the MITRE ATT&CK technique ID.
 #### The execution itself maps to T1059.005 (Command and Scripting Interpreter: Visual Basic), because it's VBA (Visual Basic for Applications) doing the work. That pairs with T1204.002 (User Execution: Malicious File) for the victim opening the document, and the delivery sits under T1566.001 (Phishing: Spearphishing Attachment).
 
+***
+
 **Questions to Answer:**  
 1. Why is the "AutoOpen" macro name significant? 
 #### `AutoOpen` is a reserved name in Microsoft Word. Word automatically runs a procedure called `AutoOpen` as soon as the document is opened, so the attacker does not need the victim to find a button, run anything manually, or take any action beyond opening the file and allowing macros. That automatic-on-open behavior is exactly what makes it useful in phishing: the entire payload chain kicks off from the one thing a victim is socially engineered to do, which is open the attachment.
@@ -460,6 +462,8 @@ sudo systemctl enable --now ssh
 | 3. The MITRE ATT&CK technique ID:  
 #### The main one for this task is T1195.002 (Supply Chain Compromise: Compromise Software Supply Chain)
 
+***
+
 **Questions to Answer:**  
 1. Why is it difficult for antivirus software to detect backdoored executables?
 #### It is hard because the malicious code is buried inside a real, trusted program, so most of the file is still genuine software and nothing obvious stands out. On top of that, tools like msfvenom can scramble the payload with encoding and do it in many different ways, so the same backdoor can be rebuilt over and over to look like a brand new file each time.  _That said, it is not foolproof. Newer antivirus and EDR tools watch how a program behaves once it runs, not just what it looks like, which is why Windows Defender still caught my file until Real-Time Protections were off._
@@ -624,6 +628,8 @@ exploit
 | 5. and a video of the screenshare module showing the Windows 10 desktop:
 * YouTube Link: [Video of Screenshare Command](https://youtu.be/Bko3fNunZ3Y?si=07NXKnGBa0lmJe_X)
 
+
+***
 
 
 **Questions to Answer:**  
