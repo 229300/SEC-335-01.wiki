@@ -296,9 +296,9 @@ ping -c3 google.com
 
 #### Those commands show: 
 
-* **ping 10.0.17.50 → works → the lab network to my Windows VM is fine.**
+* ping 10.0.17.50 → works → the lab network to my Windows VM is fine.
 * **ping -c3 google.com → FAILS with “name resolution” → `DNS is broken`.**
-* **ping -c3 8.8.8.8 → works → I do have a route to the internet.**
+* ping -c3 8.8.8.8 → works → I do have a route to the internet.
 
 #### To fix this I have to point Kali to a different server:
 * First I'm going to check what's there now:
