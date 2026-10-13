@@ -487,11 +487,34 @@ As **administrator**: these two prep steps just remove Windows protections that 
 2. Configure the Windows 10 VM to allow PSExec by adding the required registry key:
 
 ```
-REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\system /v LocalAccountTokenFilterPolicy /t REG\_DWORD /d 1 /f  
+REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\system /v LocalAccountTokenFilterPolicy /t REG_DWORD /d 1 /f
+```
+* Output Screenshot:
+<img width="1057" height="140" alt="image" src="https://github.com/user-attachments/assets/c68a654f-d4db-45d7-bcb3-86348bfa3518" />
+#### Why: 
+#### By default Windows strips administrative rights from local accounts when they log in remotely. `PSExec` needs full admin rights over the network to install its service, so this key turns that filtering off. Without it, my credentials authenticate but the module fails to get the access it needs.
+
+
+3. Disable the Windows Firewall on the target VM for this lab exercise via these commands:
+```
+netsh advfirewall set allprofiles state off
 ```
 
+* Verify it’s actually off:
+```
+netsh advfirewall show allprofiles | findstr State
+```
 
-3. Disable the Windows Firewall on the target VM for this lab exercise
+### ⚠️ Turn it back on when the lab is done ⚠️:
+```
+netsh advfirewall set allprofiles state on
+```
+
+* Output Screenshot:
+<img width="1055" height="325" alt="image" src="https://github.com/user-attachments/assets/3e89385c-0645-4d1d-8c3d-f9a624074ed5" />
+
+
+
 
 **Steps:**
 
