@@ -560,12 +560,21 @@ exploit
 <img width="1540" height="317" alt="image" src="https://github.com/user-attachments/assets/03bb9167-37bf-482f-8575-b815a183db2d" />
 
 
-10. Execute the following enumeration commands in Meterpreter and document each:  
-    - ipconfig  
-    - sysinfo  
-    - ps  
-    - netstat -an  
-    - 5 additional enumeration commands of your choice
+10. Execute the following enumeration commands in Meterpreter and document each:
+* ipconfig  
+* sysinfo  
+* ps  
+* netstat -an  
+
+    * **5 additional enumeration commands of my choice**
+
+    - arp
+    - route
+    - getprivs
+    - hashdump
+    - shell
+
+
 
 | ⚠️ Important ⚠️ |
 | :---- |
@@ -574,11 +583,13 @@ exploit
 | ⚠️ Tech Journal Submission ⚠️ |
 | :---- |
 | Submit the following for each of the 9 commands:  
-| 1. the exact command you ran and the my enumeration executions: 
-| 2. an explanation paragraph describing what the output reveals to an attacker 
+| 1. Video of the exact command I ran and my enumeration executions: 
+* YouTube Link: [Video of 9 Enumeration Commands](https://youtu.be/33q-HfmD1sA?si=8l8OPWgi-TQhH3tS)
+| 2. an explanation paragraph describing what the output reveals to an attacker:
+*  
 | 3. the MITRE ATT&CK technique ID: 
 
-* 
+#### The main one for this task is: MITRE ATT&CK technique ID: T1057 (Process Discovery) and it's used with T1055 (Process Injection) 
 
 4. a video of the PSExec module execution establishing the session:
 * YouTube Link: [Video of PSExec Module Execution](https://youtube.com/shorts/sDbqjbk8dPg?si=iTu8ylGj6rOxqy3y)
@@ -589,7 +600,8 @@ exploit
 
 **Questions to Answer:**  
 1. Why would you use **reverse_https** instead of **reverse_tcp**?  
-2. Why is using a non-default port important for operational security?  
+2. Why is using a non-default port important for operational security?
+* `Port 4444` is the well-known default for `Metasploit/Meterpreter`, so SIEM rules, and antivirus/EDR products specifically watch for connections on it.  Observing traffic to 4444 is almost a signature of Metasploit activity by itself. Choosing a non-default port removes that high-confidence indicator and forces defenders to detect the activity on its behavior, rather than on a known-bad port number.
 3. Which of the 9 enumeration commands revealed the most valuable information for lateral movement and why?  
 4. How does the **getuid** output confirm the stolen credential attack was successful? 
 
