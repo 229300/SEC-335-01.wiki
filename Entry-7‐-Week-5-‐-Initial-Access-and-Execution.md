@@ -376,7 +376,7 @@ http://10.0.17.25:8000/puttyX.exe
 ### Correct Output:
 <img width="954" height="223" alt="image" src="https://github.com/user-attachments/assets/16d58956-0679-4ebc-bd49-35dc55c92689" />
 
-* On Windows Download and Start the _special_ version of `Putty`:
+* On Windows Download and Start the **_special_** version of `Putty`:
 <img width="570" height="422" alt="image" src="https://github.com/user-attachments/assets/255d3030-eee2-4da1-abd8-832c3ade0b30" />
 <img width="552" height="536" alt="image" src="https://github.com/user-attachments/assets/0a0b231f-4305-4e84-b929-4e3ff82ecbb9" />
 
