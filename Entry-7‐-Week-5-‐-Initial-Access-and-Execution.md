@@ -482,9 +482,11 @@ sudo systemctl enable --now ssh
 **Lab Setup:**
 
 1. Ensure you have valid champuser credentials for the Windows 10 VM  
-2. Configure the Windows 10 VM to allow PSExec by adding the required registry key:  
-     
-   REG ADD HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\system /v LocalAccountTokenFilterPolicy /t REG\_DWORD /d 1 /f  
+2. Configure the Windows 10 VM to allow PSExec by adding the required registry key:
+```
+REG ADD HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\system /v LocalAccountTokenFilterPolicy /t REG\_DWORD /d 1 /f  
+```
+
      
 3. Disable the Windows Firewall on the target VM for this lab exercise
 
