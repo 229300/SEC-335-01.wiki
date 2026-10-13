@@ -690,7 +690,7 @@ xfreerdp3 /v:10.0.17.50 /u:champuser '/p:Ch@mpl@1n!25'
 | :---- |
 | 2. an explanation of how RDP is used by threat actors for initial access and lateral movement:
 
-*
+#### RDP is a built-in Windows protocol (default TCP 3389) that gives full graphical, interactive control of a remote desktop. Because it’s a legitimate administrative tool, attackers love it and it allows them to operate as a real user with no exploit required. In terms of Initial access: Once an attacker obtains valid credentials through phishing, password spraying, credential dumps, etc.; they can log straight into any internet-exposed or VPN-reachable RDP host. In terms of Lateral movement, attackers harvest more credentials and then can hop toward domain controllers, file servers, or admin workstations. Each hop uses the same “legitimate login” cover, so it blends into normal admin traffic.
 
 | |
 | :---- |
