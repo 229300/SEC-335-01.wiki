@@ -585,26 +585,55 @@ exploit
 | Submit the following for each of the 9 commands:  
 | 1. Video of the exact command I ran and my enumeration executions: 
 * YouTube Link: [Video of 9 Enumeration Commands](https://youtu.be/33q-HfmD1sA?si=8l8OPWgi-TQhH3tS)
+
+| |
+| :---- |
 | 2. an explanation paragraph describing what the output reveals to an attacker:
-*  
+
+#### ipconfig — The ipconfig output shows the compromised host’s IP address(es), subnet mask, default gateway, and DNS servers. To an attacker this draws the first map of where they’ve landed: the subnet mask reveals how large the local network is and therefore how many other machines might be reachable, while the gateway and DNS entries point toward the routers and internal infrastructure worth pivoting to next.
+
+#### sysinfo — The sysinfo output reveals the hostname, OS name and build number, architecture, logged-on user count, and domain or workgroup membership. To an attacker this fingerprints the target: the exact OS build dictates which privilege-escalation exploits will work, and the domain membership shows whether this is an isolated workstation or a machine joined to a larger Active Directory environment worth expanding into.
+
+#### ps — The ps output lists every running process with its PID, owning user account, and session, mapping everything executing on the box. To an attacker this exposes which security products (EDR) are running to avoid, which processes belong to privileged users for token theft, and which trusted processes like explorer.exe make good hosts to migrate into for a stealthier, more durable foothold.
+
+#### netstat -an — The netstat -an output lists all active connections and listening ports in numeric form, with local and remote addresses and their state. To an attacker this reveals the host’s trust relationships: established connections show which servers this machine already talks to (file servers, domain controllers, databases), exposing the quiet, already-trusted paths that are ideal routes for lateral movement.
+
+#### arp — The arp output displays the ARP cache, listing the IP and MAC addresses of other machines this host has recently communicated with on the local network. To an attacker this is a ready-made list of live neighboring systems to target next, effectively naming nearby hosts for lateral movement without having to run a noisy network scan that might trip detection.
+
+#### route — The route output (route table) shows the networks the host knows how to reach and the gateways it uses to get there. To an attacker this reveals which additional subnets and segments are routable from this machine, highlighting pathways into other parts of the network. Including segments that might otherwise seem isolated, which can be used for planning the next pivot.
+
+#### getprivs — The getprivs output lists the Windows privileges currently assigned to the session’s token, such as SeDebugPrivilege or SeImpersonatePrivilege. To an attacker these privileges are the keys to escalation: holding rights like impersonation or debug allows techniques such as stealing other users’ tokens, injecting into protected processes, or elevating toward SYSTEM-level control.
+
+#### hashdump — The hashdump output extracts the local account password hashes from the SAM database on the compromised host. To an attacker this is prime lateral-movement fuel: those hashes can be cracked offline to recover plaintext passwords, or passed directly to other systems in a pass-the-hash attack to authenticate as those users without ever knowing their actual password.
+
+#### shell — The shell command drops the attacker from Meterpreter into a native Windows command prompt (`cmd.exe`) running in the session’s security context. To an attacker this provides a familiar, flexible environment to run **any** built-in Windows command or script directly on the target, enabling deeper enumeration and actions that blend in as ordinary command-line activity on the host.
+| |
+| :---- |
 | 3. the MITRE ATT&CK technique ID: 
 
 #### The main one for this task is: MITRE ATT&CK technique ID: T1057 (Process Discovery) and it's used with T1055 (Process Injection) 
 
+| |
+| :---- |
 4. a video of the PSExec module execution establishing the session:
 * YouTube Link: [Video of PSExec Module Execution](https://youtube.com/shorts/sDbqjbk8dPg?si=iTu8ylGj6rOxqy3y)
+
+| |
+| :---- |
 5. and a video of the screenshare module showing the Windows 10 desktop:
 * YouTube Link: [Video of Screenshare Command](https://youtu.be/Bko3fNunZ3Y?si=07NXKnGBa0lmJe_X)
 
 
 
 **Questions to Answer:**  
-1. Why would you use **reverse_https** instead of **reverse_tcp**?  
+1. Why would you use `reverse_https` instead of `reverse_tcp`?  
+* ​`reverse_https` wraps the callback traffic between the compromised host (Windows VM) and the attacker (Kali VM) in TLS encryption over port 443 (which is the same protocol and port as ordinary web browsing).  This is important for two reasons: **First**, the payload traffic is encrypted, so network defenders using deep packet inspection or IDS/IPS signatures can’t read the contents of the Meterpreter communication the way they could with plaintext `reverse_tcp`. **Second**, it blends in because a Windows machine constantly making outbound HTTPS connections is completely normal, so the beacon doesn’t stand out against baseline traffic.
 2. Why is using a non-default port important for operational security?
 * `Port 4444` is the well-known default for `Metasploit/Meterpreter`, so SIEM rules, and antivirus/EDR products specifically watch for connections on it.  Observing traffic to 4444 is almost a signature of Metasploit activity by itself. Choosing a non-default port removes that high-confidence indicator and forces defenders to detect the activity on its behavior, rather than on a known-bad port number.
 3. Which of the 9 enumeration commands revealed the most valuable information for lateral movement and why?  
+* The `ps` command revealed the most valuable information personally. It listed every running process on the target (Windows VM) along with each process’s `PID`, the user account it was running under, and its session/architecture. This was helpful for me because it allowed me to locate `explorer.exe` and its PID, which was running in the interactive desktop session as `champuser`. I needed that PID to `migrate` my Meterpreter session out of the non-interactive service session (Session 0, where PSExec dropped me as SYSTEM) and into champuser’s interactive desktop. Only after migrating into explorer.exe was I able to successfully run `screenshare` and view the screen of my Windows VM.
 4. How does the **getuid** output confirm the stolen credential attack was successful? 
-
+* ​`getuid` reports the Windows account that the `Meterpreter` session is currently executing as. In other words, `getuid` states I’m executing as a legitimate account only because I **reused its credentials**. Which is the entire point of a valid-accounts / credential-based attack.
 
 ***
 
