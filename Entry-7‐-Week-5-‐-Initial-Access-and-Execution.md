@@ -552,8 +552,14 @@ exploit
 ```
 
 * Output Screenshot All put together:
+<img width="847" height="408" alt="image" src="https://github.com/user-attachments/assets/beb6c913-7088-47a5-b98a-3187d7d97d34" />
 
-9. Run getuid to confirm your user security context  
+
+9. Run `getuid` to confirm your user security context:
+* Output Screenshot:
+<img width="1540" height="317" alt="image" src="https://github.com/user-attachments/assets/03bb9167-37bf-482f-8575-b815a183db2d" />
+
+
 10. Execute the following enumeration commands in Meterpreter and document each:  
     - ipconfig  
     - sysinfo  
@@ -568,14 +574,13 @@ exploit
 | ⚠️ Tech Journal Submission ⚠️ |
 | :---- |
 | Submit the following for each of the 9 commands:  
-| 1. the exact command you ran:  
-| 2. a video clip of YOUR enumeration executions:  
-| 3. an explanation paragraph describing what the output reveals to an attacker 
-| 4. the MITRE ATT\&CK technique ID: 
+| 1. the exact command you ran and the my enumeration executions: 
+| 2. an explanation paragraph describing what the output reveals to an attacker 
+| 3. the MITRE ATT\&CK technique ID: 
 
-5. a video of the PSExec module execution establishing the session:
+4. a video of the PSExec module execution establishing the session:
 * YouTube Link: [Video of PSExec Module Execution](https://youtube.com/shorts/sDbqjbk8dPg?si=iTu8ylGj6rOxqy3y)
-6. and a video of the screenshare module showing the Windows 10 desktop.   
+5. and a video of the screenshare module showing the Windows 10 desktop.   
 
 **Questions to Answer:**  
 1. Why would you use **reverse\_https** instead of **reverse\_tcp**?  
