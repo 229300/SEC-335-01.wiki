@@ -646,17 +646,34 @@ exploit
 | :---- |
 | RDP is one of the most commonly abused remote access protocols. While primarily documented as a lateral movement technique (T1021.001), threat actors also leverage stolen credentials for RDP-based initial access. Groups such as Scattered Spider and LAPSUS$ have used compromised credentials to authenticate via RDP for interactive, graphical access. Unlike command-line tools, RDP sessions appear similar to legitimate remote administration activity. |
 
-1. Enable Remote Desktop on your Windows 10 VM through System Properties or Group Policy  
-2. Verify RDP is listening on port 3389 using the command below on Windows 10:   
-     
-   **netstat -an | findstr 3389**  
-     
-   If no output, double-check that you enabled RDP.
+### Prep on Windows VM:
+1. Enable Remote Desktop on your Windows 10 VM through System Properties or Group Policy 
+*  Settings → System → Remote Desktop → toggle **On**
+Output Screenshots:
+<img width="1044" height="778" alt="image" src="https://github.com/user-attachments/assets/fb4b50c1-b4d0-4bac-9d7b-7f4389e5ebba" />
+<img width="984" height="775" alt="image" src="https://github.com/user-attachments/assets/4ff6150a-4820-4d04-b336-cb928cc50c06" />
+
+
+2. Verify RDP is listening on port 3389 using the command below on Windows 10:
+* In commands prompt type:
+```
+netstat -an | findstr 3389
+```
+* Output Screenshot:
+<img width="719" height="281" alt="image" src="https://github.com/user-attachments/assets/e5871b50-613d-4ab0-aba9-c8599f09e5ea" />
 
 ### **Steps:**
 
-1. From your attack VM, use **xfreerdp3** or equivalent RDP client to connect to the Windows 10 VM  
-2. Authenticate using the champuser credentials  
+1. From your attack VM, use `xfreerdp3` or equivalent RDP client to connect to the Windows 10 VM:
+* Command:
+```
+xfreerdp3 /v:10.0.17.50 /u:champuser '/p:Ch@mpl@1n!25'
+```
+
+#### Initially, the command above didn't work due to the `!` in the password.  In an interactive bash shell, `!` triggers history expansion  `!25` meaning, **“paste in history command number 25.”** Command #25 in my history happened to be rm 01_user_groups_privs.txt.
+#### To fix this I added quotes around the password.
+2. Authenticate using the champuser credentials
+#### When prompted: Type `Y` to trust the certificate.
 3. Verify successful connection by viewing the Windows desktop remotely  
 4. Record the entire RDP session from connection to logout of the RDP session
 
