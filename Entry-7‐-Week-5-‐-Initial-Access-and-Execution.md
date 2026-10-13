@@ -236,7 +236,7 @@ exploit
 * Video: [Video 3](https://share.icloud.com/photos/030OBcqtj_dx5IQrFOwAtCdEg)  
 4. an explanation of how this macro achieves code execution:
 
-#### Complex: The macro is written in VBA and named AutoOpen, which Word treats as an automatic entry point: it runs on its own the moment the document opens and macros are allowed, with no further clicks from the victim. Once it fires, it creates an MSXML2.XMLHTTP object and makes an HTTP GET to the attacker's URL, pulls back the raw bytes of the executable, and uses an ADODB.Stream object to write those bytes to disk at %USERPROFILE%\Documents\launcher.exe. It then creates a WScript.Shell object and calls .Run with cmd /c to launch that file, using a hidden window and a non-blocking call so nothing visibly pops up for the user. So the chain is: document opens, macro auto-triggers, remote binary is downloaded, written to disk, and executed silently. The "execution" the victim performs is simply opening a Word file; the macro is what bridges that harmless-looking action to running an arbitrary program.
+#### Complex: The macro is written in VBA and named AutoOpen, which Word treats as an automatic entry point: it runs on its own the moment the document opens and macros are allowed, with no further clicks from the victim. Once it fires, it creates an MSXML2.XMLHTTP object and makes an HTTP GET to the attacker's URL, pulls back the raw bytes of the executable, and uses an ADODB.Stream object to write those bytes to disk at Documents\launcher.exe. It then creates a WScript.Shell object and calls .Run with cmd /c to launch that file, using a hidden window and a non-blocking call so nothing visibly pops up for the user. So the chain is: document opens, macro auto-triggers, remote binary is downloaded, written to disk, and executed silently. The "execution" the victim performs is simply opening a Word file; the macro is what bridges that harmless-looking action to running an arbitrary program.
 
 #### Simple: The macro is written in VBA and named AutoOpen, which means it runs automatically when the Word document is opened and macros are enabled. It downloads an executable file from the attacker's URL and saves it as launcher.exe in the user's Documents folder. It then uses WScript.Shell to run the file in the background without showing a window to the user. In simple terms, the process is: the user opens a Word document, the macro runs automatically, downloads a file, saves it to the computer, and launches it silently. The user only needs to open the document, while the macro handles the rest without making it obvious that a program is running.
 
@@ -573,7 +573,8 @@ exploit
 | 3. an explanation paragraph describing what the output reveals to an attacker 
 | 4. the MITRE ATT\&CK technique ID: 
 
-5. a video of the PSExec module execution establishing the session, 
+5. a video of the PSExec module execution establishing the session:
+* YouTube Link: [Video of PSExec Module Execution](https://youtube.com/shorts/sDbqjbk8dPg?si=iTu8ylGj6rOxqy3y)
 6. and a video of the screenshare module showing the Windows 10 desktop.   
 
 **Questions to Answer:**  
