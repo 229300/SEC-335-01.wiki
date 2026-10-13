@@ -448,16 +448,23 @@ sudo systemctl enable --now ssh
 | - The Meterpreter session being established when executing the backdoored program:
 | - The original program still functions correctly (for example, if you backdoor putty, then show that it can still connect to an SSH server):
 
-YouTube Link: [Task 2 Complete Video](https://youtu.be/5vjYq7eFd9U?si=2WLXqth5A3Fc2dqy)
+* YouTube Link: [Task 2 Complete Video](https://youtu.be/5vjYq7eFd9U?si=2WLXqth5A3Fc2dqy)
 
 | |
 | :---- |
 | 2. An explanation of how this technique achieves persistence and evasion:
+* This technique hides a `Meterpreter` payload inside a real program the user already wants, in my case `PuTTY`, so it slips past both the person and their security tools. Because `msfvenom` was run with the option that keeps the original program working, PuTTY still opens and connects to `SSH` exactly like normal, so the user has no reason to think anything is wrong and happily keeps the file. That trust is the main form of **evasion**: the malware gets to run under the name of software the user chose to install. The payload was also encoded a few times to scramble its pattern and try to fool signature-based antivirus, though in practice that is weak now, since Windows Defender still caught and deleted my file until I turned it off. As for **persistence**, this method does not truly survive a reboot on its own. What it does is reinfect through habit: every time the user opens their _trusted_ PuTTY, my `backdoor` runs again and my session comes back.
+
+| |
+| :---- |
 | 3. The MITRE ATT\&CK technique ID:  
+* The main one for this task is T1195.002 (Supply Chain Compromise: Compromise Software Supply Chain)
 
 **Questions to Answer:**  
 1. Why is it difficult for antivirus software to detect backdoored executables?
+#### It is hard because the malicious code is buried inside a real, trusted program, so most of the file is still genuine software and nothing obvious stands out. On top of that, tools like msfvenom can scramble the payload with encoding and do it in many different ways, so the same backdoor can be rebuilt over and over to look like a brand new file each time.  _That said, it is not foolproof. Newer antivirus and EDR tools watch how a program behaves once it runs, not just what it looks like, which is why Windows Defender still caught my file until Real-Time Protections were off._
 2. How could an attacker distribute a backdoored executable at scale? 
+
 3. What is the risk of using unsigned or unverified software from third-party sources? 
 
 ---
