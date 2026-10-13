@@ -663,9 +663,9 @@ exploit
 |⚠️ Tech Journal Submission ⚠️|
 | :---- |
 | Submit the following:  
-1. a video of the RDP client connection command from the attack VM through to the desktop appearing with a brief exploration of the remote desktop to prove interactive access,  
-2. an explanation of how RDP is used by threat actors for initial access and lateral movement, and  
-3. the MITRE ATT&CK technique ID.  
+| 1. a video of the RDP client connection command from the attack VM through to the desktop appearing with a brief exploration of the remote desktop to prove interactive access,  
+| 2. an explanation of how RDP is used by threat actors for initial access and lateral movement, and  
+| 3. the MITRE ATT&CK technique ID.  
 
 **Questions to Answer:** 
 1. How does an RDP session differ from a Meterpreter session in terms of attacker capabilities? 
