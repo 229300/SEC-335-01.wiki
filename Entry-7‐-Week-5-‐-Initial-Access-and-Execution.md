@@ -714,6 +714,6 @@ xfreerdp3 /v:10.0.17.50 /u:champuser '/p:Ch@mpl@1n!25'
 
 |⚠️ REMEMBER! ⚠️|
 | :---- |
-| Don't forget to turn the firewall back on:
+| **Don't forget to turn the firewall back on:**
 <img width="1057" height="359" alt="image" src="https://github.com/user-attachments/assets/4c3bbc9d-882b-4744-b85e-c22e00b11c66" />
 
