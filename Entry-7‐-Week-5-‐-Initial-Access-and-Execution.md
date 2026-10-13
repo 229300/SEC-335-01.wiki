@@ -698,6 +698,8 @@ xfreerdp3 /v:10.0.17.50 /u:champuser '/p:Ch@mpl@1n!25'
 | 3. the MITRE ATT&CK technique ID.  
 #### The main technique is T1021.001 — Remote Services: Remote Desktop Protocol
 
+***
+
 **Questions to Answer:** 
 1. How does an RDP session differ from a Meterpreter session in terms of attacker capabilities?
 #### Meterpreter is powerful and automated but “loud” to defenders; RDP is less feature-rich as a hacking toolkit but far quieter because it is a legitimate tool. Attackers often use Meterpreter to establish and expand a foothold, then pivot to RDP (or other valid-account methods) for hands-on-keyboard work that evades detection.
@@ -707,3 +709,11 @@ xfreerdp3 /v:10.0.17.50 /u:champuser '/p:Ch@mpl@1n!25'
 #### Key signs include RDP traffic (port 3389) from unusual sources such as external IPs or workstation-to-workstation connections.  Rare or service/admin accounts logging in interactively are also suspicious. These are most reliable when correlated with Windows logs; notably Event ID 4624 Logon Type 10, 4625 for failures, and Terminal Services events.
 4. How can organizations restrict RDP access to reduce the attack surface?
 #### The most important step is never exposing RDP to the internet.  It should be placed behind a VPN, Remote Desktop Gateway, or jump host and requiring Multi-factor Authentication (MFA) so stolen credentials alone aren’t enough. In addition to enforcing Network Level Authentication, firewalling port 3389 to specific admin subnets, and limiting the Remote Desktop Users group to least privilege further reduce exposure. And finally, strong passwords, account lockout, patching, and disabling RDP on hosts that don’t need it are all good defenses.
+
+***
+
+|⚠️ REMEMBER! ⚠️|
+| :---- |
+| Don't forget to turn the firewall back on:
+<img width="1057" height="359" alt="image" src="https://github.com/user-attachments/assets/4c3bbc9d-882b-4744-b85e-c22e00b11c66" />
+
