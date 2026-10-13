@@ -473,7 +473,7 @@ sudo systemctl enable --now ssh
 
 ## **Task 3: Credential-Based Lateral Movement with PSExec (25 points)**
 
-**Objective:** Use stolen credentials with Metasploit's PSExec module to gain remote access to the target system and enumerate it using Meterpreter.
+#### **Objective:** Use stolen credentials with Metasploit's PSExec module to gain remote access to the target system and enumerate it using Meterpreter.
 
 | ⚠️ NOTE ⚠️ |
 | :---- |
@@ -509,13 +509,28 @@ sudo systemctl enable --now ssh
 
 | ⚠️ Tech Journal Submission ⚠️ |
 | :---- |
-| Submit the following for each of the 9 commands:  (1) the exact command you ran,  (2) a video clip of YOUR enumeration executions,  (3) an explanation paragraph describing what the output reveals to an attacker (4) the MITRE ATT\&CK technique ID. Also submit: a video of the PSExec module execution establishing the session, and a video of the screenshare module showing the Windows 10 desktop.   **Questions to Answer:**  Why would you use **reverse\_https** instead of **reverse\_tcp**?  Why is using a non-default port important for operational security?  Which of the 9 enumeration commands revealed the most valuable information for lateral movement and why?  How does the **getuid** output confirm the stolen credential attack was successful? |
+| Submit the following for each of the 9 commands:  
+| 1. the exact command you ran:  
+| 2. a video clip of YOUR enumeration executions:  
+| 3. an explanation paragraph describing what the output reveals to an attacker 
+| 4. the MITRE ATT\&CK technique ID: 
 
----
+5. a video of the PSExec module execution establishing the session, 
+6. and a video of the screenshare module showing the Windows 10 desktop.   
+
+**Questions to Answer:**  
+1. Why would you use **reverse\_https** instead of **reverse\_tcp**?  
+2. Why is using a non-default port important for operational security?  
+3. Which of the 9 enumeration commands revealed the most valuable information for lateral movement and why?  
+4. How does the **getuid** output confirm the stolen credential attack was successful? 
+
+
+***
+
 
 ## **Task 4: RDP as Initial Access (25 points)**
 
-**Objective:** Enable Remote Desktop Protocol on the target system and establish a graphical remote session using compromised credentials, demonstrating how attackers use RDP for hands-on-keyboard access and lateral movement.
+#### **Objective:** Enable Remote Desktop Protocol on the target system and establish a graphical remote session using compromised credentials, demonstrating how attackers use RDP for hands-on-keyboard access and lateral movement.
 
 |⚠️ NOTE ⚠️|
 | :---- |
