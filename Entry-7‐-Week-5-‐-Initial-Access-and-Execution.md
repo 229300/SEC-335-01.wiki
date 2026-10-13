@@ -385,10 +385,36 @@ http://10.0.17.25:8000/puttyX.exe
 
 6. Verify that a Meterpreter session is established:
 * Back on Kali, ensure the session is opened:
-<img width="764" height="450" alt="image" src="https://github.com/user-attachments/assets/42c33dc3-57c5-46c9-a6a7-9c3ea38c9fc2" />
- 
-7. Verify that the original program still functions normally for the end user  
+<img width="765" height="459" alt="image" src="https://github.com/user-attachments/assets/b23540c2-8079-4ee6-abb2-e683eeb42e96" /> 
+
+7. Verify that the original program still functions normally for the end user:
+#### In the `Backdoored` Putty, the easiest SSH target is my Kali VM itself:
+* In a fresh Kali terminal ensure `ssh` is running:
+```
+sudo systemctl start ssh
+```
+
+```
+sudo systemctl status ssh
+```
+
+```
+sudo systemctl enable --now ssh
+```
+
+* Output Screenshot:
+<img width="927" height="632" alt="image" src="https://github.com/user-attachments/assets/f6317731-95f6-4f17-aa6b-fd9c227ce842" />
+
+
+* In the Backdoored Putty Session:
+<img width="553" height="536" alt="image" src="https://github.com/user-attachments/assets/1202368b-45a7-4b40-9d4c-0f649b89795c" />
+
+* Output Screenshot:
+<img width="813" height="376" alt="image" src="https://github.com/user-attachments/assets/2c7d3387-f680-4215-bdeb-cebafe326aa5" />
+
+
 8. Kill the session and restart the listener for subsequent tasks
+
 
 | ⚠️ Important ⚠️ |
 | :---- |
