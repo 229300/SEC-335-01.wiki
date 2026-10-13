@@ -464,10 +464,12 @@ sudo systemctl enable --now ssh
 1. Why is it difficult for antivirus software to detect backdoored executables?
 #### It is hard because the malicious code is buried inside a real, trusted program, so most of the file is still genuine software and nothing obvious stands out. On top of that, tools like msfvenom can scramble the payload with encoding and do it in many different ways, so the same backdoor can be rebuilt over and over to look like a brand new file each time.  _That said, it is not foolproof. Newer antivirus and EDR tools watch how a program behaves once it runs, not just what it looks like, which is why Windows Defender still caught my file until Real-Time Protections were off._
 2. How could an attacker distribute a backdoored executable at scale? 
-
+#### The easy way is to disguise it as something lots of people already want and push it through channels they already use. That means things like fake or copycat download sites, pirated or cracked software, trojanized installers posted on sketchy third-party download portals, email attachments in phishing attacks, or fake software updates.  A more `advanced` version is attacking the real software maker and slipping the backdoor into their official product or update, so it reaches everyone who trusts that vendor. In every case the trick is the same: hide the backdoor inside something that looks desirable and legitimate so people install it themselves.
 3. What is the risk of using unsigned or unverified software from third-party sources? 
+#### The risk is that you have no real way to know the file is genuine or that it has not been tampered with. A digital signature is the check that proves the software really came from the company that claims to have made it and that nobody altered it afterward. When software is unsigned or comes from a random third-party source, you are basically trusting a stranger, and running it could hand an attacker full access to your system without you ever noticing. The safer habit is to download only from the official vendor and verify the signature or file hash before running it.
 
----
+***
+
 
 ## **Task 3: Credential-Based Lateral Movement with PSExec (25 points)**
 
