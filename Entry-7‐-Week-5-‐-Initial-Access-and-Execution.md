@@ -458,7 +458,7 @@ sudo systemctl enable --now ssh
 | |
 | :---- |
 | 3. The MITRE ATT&CK technique ID:  
-* The main one for this task is T1195.002 (Supply Chain Compromise: Compromise Software Supply Chain)
+#### The main one for this task is T1195.002 (Supply Chain Compromise: Compromise Software Supply Chain)
 
 **Questions to Answer:**  
 1. Why is it difficult for antivirus software to detect backdoored executables?
@@ -491,6 +491,7 @@ REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\system /v LocalA
 ```
 * Output Screenshot:
 <img width="1057" height="140" alt="image" src="https://github.com/user-attachments/assets/c68a654f-d4db-45d7-bcb3-86348bfa3518" />
+
 #### Why: 
 #### By default Windows strips administrative rights from local accounts when they log in remotely. `PSExec` needs full admin rights over the network to install its service, so this key turns that filtering off. Without it, my credentials authenticate but the module fails to get the access it needs.
 
