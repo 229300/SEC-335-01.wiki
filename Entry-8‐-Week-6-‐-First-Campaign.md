@@ -15,3 +15,37 @@
 
 ### Documentation Requirement for Phase 0
 * **Report Section:** Document the exact commands used to generate the payloads and configure the listener. For each parameter set using set, provide a brief justification explaining why that specific value was selected (e.g., matching the LHOST from payload generation, selecting a high port for stealth).
+
+
+***
+
+## Phase 1: Initial Access and Payload Deployment
+#### Objective: Establish a foothold on the Windows 10 target as the user `champuser`. Students must choose one of two distinct access vectors to deploy a Remote Access Trojan (RAT).
+
+### Option A: Malicious Document Deployment (Macro Execution)
+**In this scenario, students simulate a social engineering attack vector where a malicious Microsoft Word document triggers an automatic download and execution of the RAT.**
+
+1. Payload Construction: Create a malicious Word Macro on Windows 10.
+2. Deployment: Navigate to the location of the word document and double-click on it to open it. Do not interact with the Word interface manually to cause the macro to execute; rely on automated execution.
+3. Verification: Confirm successful deployment by showing on Kali the opened session.
+4. You must no longer interact with the Windows 10 workstation using the GUI.
+
+### Option B: Darknet Credential Simulation
+**In this scenario, students simulate obtaining valid credentials from a compromised darknet database.**
+
+1. Authentication: Authenticate to the Windows 10 host using the stolen champuser credentials using RDP graphical login for authentication.
+2. Payload Deployment: Once authenticated, open a command prompt and download the RAT binary from the C2 server using standard CLI download utilities.
+3. Execution: Execute the downloaded RAT via the command line to establish a Meterpreter session.
+4. Verification: Confirm successful deployment by showing on Kali the opened session.
+
+***
+
+## General Constraints for Phase 1
+* Privilege Level: The resulting session must be champuser (Standard User). Attempts to escalate privileges immediately in this phase is not relevant and defeats the purpose of the Local Privilege Escalation in Phase 4.
+* Interface Usage: No GUI applications may be launched to manage the host, navigate directories, or verify service status. All verification must be achieved through command-line output.
+
+## Documentation for Phase 1
+* Report Section:
+    - Describe the chosen access vector and the social engineering or credential acquisition premise.
+    - Provide a breakdown of the initial sessions output on the C2 server. Define what each column/field represents (e.g., ID, Type, Information, User, Host).
+    - List the specific CLI commands used to verify the foothold was established as champuser.
