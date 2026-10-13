@@ -564,26 +564,31 @@ exploit
     - ipconfig  
     - sysinfo  
     - ps  
-    - netstat \-an  
+    - netstat -an  
     - 5 additional enumeration commands of your choice
 
 | ⚠️ Important ⚠️ |
 | :---- |
-| Using **reverse\_https** instead of **reverse\_tcp** is significant because HTTPS traffic blends with normal web browsing and is less likely to be flagged by network monitoring tools. The non-default port selection demonstrates operational awareness, as port 4444 is a well-known indicator of Metasploit activity. |
+| Using **reverse_https** instead of **reverse_tcp** is significant because HTTPS traffic blends with normal web browsing and is less likely to be flagged by network monitoring tools. The non-default port selection demonstrates operational awareness, as port 4444 is a well-known indicator of Metasploit activity. 
 
 | ⚠️ Tech Journal Submission ⚠️ |
 | :---- |
 | Submit the following for each of the 9 commands:  
 | 1. the exact command you ran and the my enumeration executions: 
 | 2. an explanation paragraph describing what the output reveals to an attacker 
-| 3. the MITRE ATT\&CK technique ID: 
+| 3. the MITRE ATT&CK technique ID: 
+
+* 
 
 4. a video of the PSExec module execution establishing the session:
 * YouTube Link: [Video of PSExec Module Execution](https://youtube.com/shorts/sDbqjbk8dPg?si=iTu8ylGj6rOxqy3y)
-5. and a video of the screenshare module showing the Windows 10 desktop.   
+5. and a video of the screenshare module showing the Windows 10 desktop:
+* YouTube Link: [Video of Screenshare Command](https://youtu.be/Bko3fNunZ3Y?si=07NXKnGBa0lmJe_X)
+
+
 
 **Questions to Answer:**  
-1. Why would you use **reverse\_https** instead of **reverse\_tcp**?  
+1. Why would you use **reverse_https** instead of **reverse_tcp**?  
 2. Why is using a non-default port important for operational security?  
 3. Which of the 9 enumeration commands revealed the most valuable information for lateral movement and why?  
 4. How does the **getuid** output confirm the stolen credential attack was successful? 
