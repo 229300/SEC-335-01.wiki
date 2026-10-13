@@ -615,12 +615,12 @@ exploit
 
 | |
 | :---- |
-4. a video of the PSExec module execution establishing the session:
+| 4. a video of the PSExec module execution establishing the session:
 * YouTube Link: [Video of PSExec Module Execution](https://youtube.com/shorts/sDbqjbk8dPg?si=iTu8ylGj6rOxqy3y)
 
 | |
 | :---- |
-5. and a video of the screenshare module showing the Windows 10 desktop:
+| 5. and a video of the screenshare module showing the Windows 10 desktop:
 * YouTube Link: [Video of Screenshare Command](https://youtu.be/Bko3fNunZ3Y?si=07NXKnGBa0lmJe_X)
 
 
