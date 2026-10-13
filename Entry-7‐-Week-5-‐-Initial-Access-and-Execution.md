@@ -487,7 +487,7 @@ sudo systemctl enable --now ssh
 REG ADD HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\system /v LocalAccountTokenFilterPolicy /t REG\_DWORD /d 1 /f  
 ```
 
-     
+
 3. Disable the Windows Firewall on the target VM for this lab exercise
 
 **Steps:**
