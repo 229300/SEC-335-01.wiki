@@ -1,7 +1,7 @@
 # Lab Exercise: Post-Exploitation and Local Privilege Escalation Operations
 
 ## Objective
-#### Students will simulate a Red Team operation involving initial access, reconnaissance, data exfiltration, and local privilege escalation. The exercise requires students to document their methodology in a formal penetration testing report and articulate the technical weaknesses exploited during each phase.
+#### Students will simulate a `Red Team` operation involving initial access, reconnaissance, data exfiltration, and local privilege escalation. The exercise requires students to document their methodology in a formal penetration testing report and articulate the technical weaknesses exploited during each phase.
 
 #### For screenshots, do not piece together long output. Generally, showing the command and the first few lines of output is sufficient
 
