@@ -116,7 +116,7 @@ C:\Users\champuser\Desktop\rat1.exe
 * Interface Usage: No GUI applications may be launched to manage the host, navigate directories, or verify service status. All verification must be achieved through command-line output.
 
 ## Documentation for Phase 1
-Report Section:
+**Report Section:**
 1. Describe the chosen access vector and the social engineering or credential acquisition premise.
 
 * Vector: Stolen credential access (Option B), Darknet Credential Simulation.
@@ -151,3 +151,25 @@ meterpreter > background
 * `getuid`
 * Output Screenshot:
 <img width="948" height="281" alt="image" src="https://github.com/user-attachments/assets/3df51316-7ed4-43e3-87e4-b0a15ea82acb" />
+
+
+
+
+
+
+
+
+
+## Phase 2: Host Enumeration and Data Staging
+#### Objective: Perform comprehensive reconnaissance on the Windows 10 host using a mix of Meterpreter modules and custom scripting.
+
+1. Module Execution: Utilize at least five (5) distinct Meterpreter modules to gather system information from the Phase 1 attack.
+2. Custom Script Deployment: Download the enumeration file from the "Staging and Exfiltration" module you created to the Windows 10 host. Execute the script to perform additional enumeration.
+3. Data Consolidation: Compress and stage the compressed file for exfiltration.
+### Documentation for Phase 2
+**Report Section:**
+1. Create a table listing each Meterpreter module used, the specific command executed, and a summary of the critical information retrieved (e.g., sysinfo -> OS version, architecture).
+* Post a screenshot of each command output.
+2. Explain the purpose of the custom enumeration script and how its output was integrated into the final data package.
+3. Document the compression tool chosen and the command used to stage the file for exfiltration.
+* Take screenshots of the staged file, the output showing the files were compressed.
