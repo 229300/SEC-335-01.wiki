@@ -144,6 +144,8 @@ meterpreter > background
 `Connection`- The network path of the session. It displays the C2 server's address and port pointing to the target's address and port.  The left side is the listener and the right side is the target with its ephemeral source port.
 
 
+***
+
 3. List the specific CLI commands used to verify the foothold was established as champuser.
 * `sysinfo`
 * `getuid`
