@@ -170,8 +170,14 @@ meterpreter > background
 
 2. Custom Script Deployment: Download the enumeration file from the "Staging and Exfiltration" module you created to the Windows 10 host. Execute the script to perform additional enumeration.
 
-#### 
-
+* In the meterpreter prompt:
+```
+shell
+cd C:\temp
+enumerate.bat
+extra5.bat
+dir C:\temp
+```
 
 
 
