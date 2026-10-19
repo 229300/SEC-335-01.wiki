@@ -164,8 +164,26 @@ meterpreter > background
 #### Objective: Perform comprehensive reconnaissance on the Windows 10 host using a mix of Meterpreter modules and custom scripting.
 
 1. Module Execution: Utilize at least five (5) distinct Meterpreter modules to gather system information from the Phase 1 attack.
+
+| # | Command | Information it Gathers |
+|---|---|---|
+| 1 | sysinfo | OS version, build 17763, x64 architecture, hostname |
+| 2 | getuid | Current user context, confirms champuser |
+| 3 | getprivs | Privileges the champuser token holds |
+| 4 | ipconfig | Network interfaces, the target `10.0.17.50` address, subnet, gateway |
+| 5 | ps | Running processes with PIDs and the account they run as |
+
+* Output Screenshots:
+<img width="905" height="887" alt="image" src="https://github.com/user-attachments/assets/a09e2748-822e-4b48-bbc6-b2ad77fdc687" />
+
+<img width="1473" height="900" alt="image" src="https://github.com/user-attachments/assets/7bde47eb-80f8-45d3-af01-4a2e1d1b1155" />
+
+
 2. Custom Script Deployment: Download the enumeration file from the "Staging and Exfiltration" module you created to the Windows 10 host. Execute the script to perform additional enumeration.
 3. Data Consolidation: Compress and stage the compressed file for exfiltration.
+
+***
+
 ### Documentation for Phase 2
 **Report Section:**
 1. Create a table listing each Meterpreter module used, the specific command executed, and a summary of the critical information retrieved (e.g., sysinfo -> OS version, architecture).
