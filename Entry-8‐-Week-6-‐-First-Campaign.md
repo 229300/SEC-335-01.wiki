@@ -60,18 +60,29 @@ exploit
 ## Phase 1: Initial Access and Payload Deployment
 #### Objective: Establish a foothold on the Windows 10 target as the user `champuser`. Students must choose one of two distinct access vectors to deploy a Remote Access Trojan (RAT).
 
-### Option A: Malicious Document Deployment (Macro Execution)
-**In this scenario, students simulate a social engineering attack vector where a malicious Microsoft Word document triggers an automatic download and execution of the RAT.**
-
-1. Payload Construction: Create a malicious Word Macro on Windows 10.
-2. Deployment: Navigate to the location of the word document and double-click on it to open it. Do not interact with the Word interface manually to cause the macro to execute; rely on automated execution.
-3. Verification: Confirm successful deployment by showing on Kali the opened session.
-4. You must no longer interact with the Windows 10 workstation using the GUI.
 
 ### Option B: Darknet Credential Simulation
 **In this scenario, students simulate obtaining valid credentials from a compromised darknet database.**
 
 1. Authentication: Authenticate to the Windows 10 host using the stolen champuser credentials using RDP graphical login for authentication.
+#### Prep on Windows VM:
+#### Enable Remote Desktop on your Windows 10 VM through System Properties 
+*  Settings → System → Remote Desktop → toggle **On**
+Output Screenshots:
+<img width="984" height="775" alt="image" src="https://github.com/user-attachments/assets/4ff6150a-4820-4d04-b336-cb928cc50c06" />
+
+#### Verify RDP is listening on port 3389 using the command below on Windows 10:
+* Output Screenshot:
+<img width="719" height="281" alt="image" src="https://github.com/user-attachments/assets/e5871b50-613d-4ab0-aba9-c8599f09e5ea" />
+
+#### Use `xfreerdp3` RDP client to connect to the Windows 10 VM
+* Command:
+```
+xfreerdp3 /v:10.0.17.50 /u:champuser '/p:Ch@mpl@1n!25' /cert:ignore
+```
+
+
+
 2. Payload Deployment: Once authenticated, open a command prompt and download the RAT binary from the C2 server using standard CLI download utilities.
 3. Execution: Execute the downloaded RAT via the command line to establish a Meterpreter session.
 4. Verification: Confirm successful deployment by showing on Kali the opened session.
