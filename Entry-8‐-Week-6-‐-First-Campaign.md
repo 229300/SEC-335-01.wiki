@@ -170,18 +170,35 @@ meterpreter > background
 
 2. Custom Script Deployment: Download the enumeration file from the "Staging and Exfiltration" module you created to the Windows 10 host. Execute the script to perform additional enumeration.
 
-* In the meterpreter prompt:
-```
-shell
-cd C:\temp
-enumerate.bat
-extra5.bat
-dir C:\temp
-```
+#### For a fresh download I'm going to make a new directory called C:\week6 and create an `enumerate_w6.bat` with all 17 commands from the previous assignment.
+* Output Screenshot:
+<img width="970" height="578" alt="image" src="https://github.com/user-attachments/assets/fea6d076-dfd4-4fbb-8370-260d37399519" />
 
+<img width="718" height="532" alt="image" src="https://github.com/user-attachments/assets/855d339f-26e0-425e-9a37-76c9a68e8ca2" />
+
+* File Execution:
+<img width="993" height="670" alt="image" src="https://github.com/user-attachments/assets/f741f31d-848d-49a2-8062-6676751e64f7" />
+<img width="855" height="438" alt="image" src="https://github.com/user-attachments/assets/bafc3042-9a3a-4900-94e2-dd3abdfeb455" />
 
 
 3. Data Consolidation: Compress and stage the compressed file for exfiltration.
+* Commands:
+```
+cd "C:\Program Files\7-Zip"
+```
+
+```
+7z.exe a -pSec335 C:\week6\enum_w6.7z C:\week6\*.txt
+```
+
+```
+dir C:\week6\enum_w6.7z
+```
+
+
+* Output Screenshot:
+<img width="955" height="691" alt="image" src="https://github.com/user-attachments/assets/df6a0860-7031-4c90-b859-01baf668f133" />
+
 
 ***
 
