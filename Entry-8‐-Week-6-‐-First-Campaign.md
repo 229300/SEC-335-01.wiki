@@ -318,6 +318,20 @@ head -20 01_user_groups_privs.txt
 
 <img width="1137" height="217" alt="image" src="https://github.com/user-attachments/assets/6a37eb2e-7a40-454f-8499-12aecda80282" />
 
+<img width="1510" height="937" alt="image" src="https://github.com/user-attachments/assets/8b68a3ef-d774-48dc-933e-073385c033b2" />
+
+<img width="1513" height="905" alt="image" src="https://github.com/user-attachments/assets/7a77472a-ce0d-415b-b4b0-b820b2b2e05b" />
+
+<img width="1512" height="904" alt="image" src="https://github.com/user-attachments/assets/07d2a9f0-4c38-4e52-bed3-b1ccbd254e0d" />
+
+
+#### When I first did the scan it paused at 1 out of 69 and eventually failed.
+#### The session was dead even though `sessions -l` showed it being active.
+#### The truth was revealed when I did `getuid` and `sysinfo`, and both failed .
+#### So I had to restart the session. Since Real-Time Protections had reset my `rat1.exe` was wiped so in order to restart the session I had to generate the `RAT` again, start the handler again, do `certutil` via `cmd`, and execute the `RAT`.
+
+***
+
 
 2. Exploitation: Select one identified vulnerability and execute an exploit payload to elevate privileges from champuser to nt authority\system.
 3. Verification on Target: Confirm SYSTEM access on the Windows 10 host by showing the user in the Metasploit session, which must be running in the SYSTEM context.
