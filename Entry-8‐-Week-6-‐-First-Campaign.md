@@ -5,6 +5,9 @@
 
 #### For screenshots, do not piece together long output. Generally, showing the command and the first few lines of output is sufficient
 
+## Executive Summary:
+
+ **This campaign simulated a full intrusion against a Windows 10 workstation, beginning with access as the standard user champuser and ending with complete SYSTEM control. The most significant finding was a local security policy misconfiguration that allowed any standard user to install packages with elevated rights, which made privilege escalation to SYSTEM straightforward. Along the way, the host proved easy to enumerate with built-in tools, and collected data was staged and compressed before being moved off the system over an alternate channel. Several of these actions were noisy enough to be caught by standard monitoring, while the exfiltration step was far quieter. These results point to a clear need for tighter application control, tighter policy settings that remove the escalation path, and stronger handling of temporary and staged files so sensitive data is not left exposed.**
 ***
 
 ## Phase 0: RAT Development
