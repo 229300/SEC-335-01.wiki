@@ -199,6 +199,14 @@ dir C:\week6\enum_w6.7z
 * Output Screenshot:
 <img width="955" height="691" alt="image" src="https://github.com/user-attachments/assets/df6a0860-7031-4c90-b859-01baf668f133" />
 
+```
+dir C:\week6
+```
+
+* Output Screenshot:
+<img width="1229" height="808" alt="image" src="https://github.com/user-attachments/assets/cb95ba09-21bc-4177-b07a-66a25ad52c00" />
+
+
 
 ***
 
@@ -221,5 +229,9 @@ dir C:\week6\enum_w6.7z
 <img width="1473" height="900" alt="image" src="https://github.com/user-attachments/assets/7bde47eb-80f8-45d3-af01-4a2e1d1b1155" />
 
 2. Explain the purpose of the custom enumeration script and how its output was integrated into the final data package.
+* The custom enumeration script, `enumerate_w6.bat`, is a batch script built from **LOLBins**. Rather than depending only on Meterpreter’s built-in modules, it uses native Windows commands to enumerate the host and redirects each command’s output to its own numbered text file in a dedicated working directory **(C:\week6)**. The script’s output is a set of individual text files, then they were consolidated into a single archive so the entire enumeration result could be moved.
 3. Document the compression tool chosen and the command used to stage the file for exfiltration.
-* Take screenshots of the staged file, the output showing the files were compressed.
+* Take screenshots of the staged file, the output showing the files were compressed:
+<img width="955" height="691" alt="image" src="https://github.com/user-attachments/assets/df6a0860-7031-4c90-b859-01baf668f133" />
+
+<img width="1229" height="808" alt="image" src="https://github.com/user-attachments/assets/cb95ba09-21bc-4177-b07a-66a25ad52c00" />
