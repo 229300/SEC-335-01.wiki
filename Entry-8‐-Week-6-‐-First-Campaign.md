@@ -400,7 +400,7 @@ dir C:\temp\sysmon.evtx
 
 #### Open Event Viewer via RDP:
 * Action menu -> Open Saved Log, browse to **C:\temp\sysmon.evtx**, open it.
-* With that log selected, right-click it -> **Filter Current Log**, and in the Event IDs box type 1, then OK. Now you see only process-creation events.
+* With that log selected, right-click it -> **Filter Current Log**, and in the Event IDs box type 1, then OK.
 * Looks like:
 <img width="1473" height="886" alt="image" src="https://github.com/user-attachments/assets/836ac45d-8ccd-4aec-8930-dd37ac0c1c71" />
 
