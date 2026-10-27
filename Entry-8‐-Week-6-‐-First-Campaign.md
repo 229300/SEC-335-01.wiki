@@ -364,13 +364,48 @@ C:\Windows\Sysnative\vssadmin.exe list shadows
 **Report Section:**
 
 #### Provide a detailed technical analysis of the chosen vulnerability:
-2. Specific name and CVE identifier:
+1. Specific name and CVE identifier:
 * `AlwaysInstallElevated` - **MITRE T1548.002**
-3. Root cause of the weakness (e.g., insecure buffer handling, misconfigured service permissions):
+2. Root cause of the weakness (e.g., insecure buffer handling, misconfigured service permissions):
 * Both the HKLM and HKCU AlwaysInstallElevated registry policy keys are set to 1. This policy instructs the Windows Installer service to install any MSI package with SYSTEM privileges, regardless of the invoking user’s rights. This is a configuration weakness, not a code flaw.
-4. Mechanism by which the exploit bypasses standard security controls:
+3. Mechanism by which the exploit bypasses standard security controls:
 * This exploit packages a payload into an MSI and invokes Windows Installer, which, because of the policy, will run the installer (and the payload) in the SYSTEM context. This bypasses the normal standard-user privilege boundary without needing any kernel or memory corruption bug.
-5. Link the enumeration findings from Phase 2 to the selection of this specific LPE vector.
+4. Link the enumeration findings from Phase 2 to the selection of this specific LPE vector.
 * I chose this vector because it is a registry and policy misconfiguration, which is the same kind of data gathered/revealed during enumeration. Also `AlwaysInstallElevated` was reliable and had zero risk of crash.
-6. Include the output of `vssadmin` list shadows as proof of SYSTEM access on the C2 server:
+5. Include the output of `vssadmin` list shadows as proof of SYSTEM access on the C2 server:
 <img width="1119" height="902" alt="image" src="https://github.com/user-attachments/assets/4b9bd359-7593-4224-957c-178bdf9d05a4" />
+
+***
+
+
+### Phase 5: Log Analysis and Detection Evasion Review
+#### Objective: Analyze Windows Sysmon logs to identify all executions related to this exercise and assess detection coverage.
+
+1. Log Collection: Retrieve the Microsoft-Windows-Sysmon-Operational logs from the Windows 10 target
+* Commands:
+```
+wevtutil epl Microsoft-Windows-Sysmon/Operational C:\temp\sysmon.evtx
+```
+```
+dir C:\temp\sysmon.evtx
+```
+
+* Output Screenshot:
+<img width="1064" height="450" alt="image" src="https://github.com/user-attachments/assets/c26eec47-c629-4964-98ce-f02d11cc9777" />
+
+2. Execution Hunting: Hunt through the logs to find all Windows process creations (Event ID 1) related to the activities performed in Phases 1 through 4. This includes:
+* The initial payload execution.
+* Any child processes spawned by the RAT or enumeration scripts.
+* Commands executed for exfiltration and privilege escalation.
+
+#### Open Event Viewer via RDP:
+*
+
+3. Detection Review: For each identified execution, determine if it would be flagged by standard enterprise detection rules (e.g., Sigma rules). Note any executions that might have gone undetected and explain why.
+### Documentation for Phase 5
+**Report Section:**
+
+1. Create a table listing each significant execution found in the Sysmon logs: Timestamp, Process Name, Parent Process, and Command Line Arguments.
+2. Provide an analysis of which executions were likely detected by standard security monitoring and which were not.
+3. Suggest one improvement to the detection logic or one change to your TTPs that would have reduced the likelihood of detection for a specific phase.
+
