@@ -363,9 +363,14 @@ C:\Windows\Sysnative\vssadmin.exe list shadows
 ### Documentation for Phase 4 (Critical)
 **Report Section:**
 
-1. Provide a detailed technical analysis of the chosen vulnerability:
-2. Specific name and CVE identifier.
-3. Root cause of the weakness (e.g., insecure buffer handling, misconfigured service permissions).
-4. Mechanism by which the exploit bypasses standard security controls.
+#### Provide a detailed technical analysis of the chosen vulnerability:
+2. Specific name and CVE identifier:
+* `AlwaysInstallElevated` - **MITRE T1548.002**
+3. Root cause of the weakness (e.g., insecure buffer handling, misconfigured service permissions):
+* Both the HKLM and HKCU AlwaysInstallElevated registry policy keys are set to 1. This policy instructs the Windows Installer service to install any MSI package with SYSTEM privileges, regardless of the invoking user’s rights. This is a configuration weakness, not a code flaw.
+4. Mechanism by which the exploit bypasses standard security controls:
+* This exploit packages a payload into an MSI and invokes Windows Installer, which, because of the policy, will run the installer (and the payload) in the SYSTEM context. This bypasses the normal standard-user privilege boundary without needing any kernel or memory corruption bug.
 5. Link the enumeration findings from Phase 2 to the selection of this specific LPE vector.
-6. Include the output of vssadmin list shadows as proof of SYSTEM access on the C2 server.
+* I chose this vector because it is a registry and policy misconfiguration, which is the same kind of data gathered/revealed during enumeration. Also `AlwaysInstallElevated` was reliable and had zero risk of crash.
+6. Include the output of `vssadmin` list shadows as proof of SYSTEM access on the C2 server:
+<img width="1119" height="902" alt="image" src="https://github.com/user-attachments/assets/4b9bd359-7593-4224-957c-178bdf9d05a4" />
