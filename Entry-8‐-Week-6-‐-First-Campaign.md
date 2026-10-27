@@ -403,6 +403,7 @@ dir C:\temp\sysmon.evtx
 * With that log selected, right-click it -> **Filter Current Log**, and in the Event IDs box type 1, then OK. Now you see only process-creation events.
 * Looks like:
 <img width="1473" height="886" alt="image" src="https://github.com/user-attachments/assets/836ac45d-8ccd-4aec-8930-dd37ac0c1c71" />
+
 * To find my activity, I used **Find** (or Ctrl+F) and search for each name one at a time: `rat1`, `certutil`, `enumerate`, `7z`, `net`, `msiexec`, `wmic`, `vssadmin`. Each hit shows the full event with Image, CommandLine, and ParentImage in the General tab, which is exactly what fills your table
 
 * Screenshots of my Activity:
