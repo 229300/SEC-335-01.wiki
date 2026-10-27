@@ -240,6 +240,8 @@ dir C:\week6
 
 <img width="1229" height="808" alt="image" src="https://github.com/user-attachments/assets/cb95ba09-21bc-4177-b07a-66a25ad52c00" />
 
+***
+
 
 ### Phase 3: Non-Standard Data Exfiltration
 #### Objective: Exfil the consolidated log file using a protocol other than HTTP/HTTPS to evade standard network monitoring. Note, other than HTTPS doesn’t mean you can’t use OpenSSL/TLS.
@@ -305,3 +307,27 @@ head -20 01_user_groups_privs.txt
 
 <img width="1412" height="941" alt="image" src="https://github.com/user-attachments/assets/b76351a8-9bd9-4b67-ae63-f24b4e3db4f9" />
 
+***
+
+### Phase 4: Local Privilege Escalation (LPE)
+#### Objective: Identify a local vulnerability, exploit it to gain SYSTEM privileges, and verify access from the attacker's machine.
+
+1. Vulnerability Scanning: Perform a scan of the local Windows environment to identify available LPE vulnerabilities. Tools may include searchsploit, [Metasploit auxiliary scanners](https://github.com/rapid7/metasploit-framework/blob/master/documentation/modules/post/multi/recon/local_exploit_suggester.md), or custom scripts.
+* Scan Screenshots:
+<img width="1514" height="899" alt="image" src="https://github.com/user-attachments/assets/f6b4042f-7f2e-48d8-8079-16bc7c8b0d7a" />
+
+<img width="1137" height="217" alt="image" src="https://github.com/user-attachments/assets/6a37eb2e-7a40-454f-8499-12aecda80282" />
+
+
+2. Exploitation: Select one identified vulnerability and execute an exploit payload to elevate privileges from champuser to nt authority\system.
+3. Verification on Target: Confirm SYSTEM access on the Windows 10 host by showing the user in the Metasploit session, which must be running in the SYSTEM context.
+4. Verification on c2: Demonstrate that the Kali Linux system now has access to resources restricted to SYSTEM users by running vssadmin and creating a volume shadow copy. Then use vssadmin to show the shadow copy was created.
+### Documentation for Phase 4 (Critical)
+**Report Section:**
+
+1. Provide a detailed technical analysis of the chosen vulnerability:
+2. Specific name and CVE identifier.
+3. Root cause of the weakness (e.g., insecure buffer handling, misconfigured service permissions).
+4. Mechanism by which the exploit bypasses standard security controls.
+5. Link the enumeration findings from Phase 2 to the selection of this specific LPE vector.
+6. Include the output of vssadmin list shadows as proof of SYSTEM access on the C2 server.
