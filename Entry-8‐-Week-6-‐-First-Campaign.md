@@ -330,12 +330,36 @@ head -20 01_user_groups_privs.txt
 #### The truth was revealed when I did `getuid` and `sysinfo`, and both failed .
 #### So I had to restart the session. Since Real-Time Protections had reset my `rat1.exe` was wiped so in order to restart the session I had to generate the `RAT` again, start the handler again, do `certutil` via `cmd`, and execute the `RAT`.
 
-***
 
 
 2. Exploitation: Select one identified vulnerability and execute an exploit payload to elevate privileges from champuser to nt authority\system.
+* Always_install_elevated:
+* Output Screenshot:
+<img width="1513" height="904" alt="image" src="https://github.com/user-attachments/assets/2778e512-aa8c-4cd3-9e29-536eea0bdac2" />
+
 3. Verification on Target: Confirm SYSTEM access on the Windows 10 host by showing the user in the Metasploit session, which must be running in the SYSTEM context.
+* Command:
+```
+getuid
+```
+* Output Screenshot:
+<img width="1127" height="372" alt="image" src="https://github.com/user-attachments/assets/5af9fd22-188b-40c4-8359-1af61ed4b0e7" />
+
 4. Verification on c2: Demonstrate that the Kali Linux system now has access to resources restricted to SYSTEM users by running vssadmin and creating a volume shadow copy. Then use vssadmin to show the shadow copy was created.
+
+* Commands:
+```
+shell
+```
+```
+C:\Windows\Sysnative\wbem\wmic.exe shadowcopy call create Volume='C:\'
+```
+```
+C:\Windows\Sysnative\vssadmin.exe list shadows
+```
+* Output Screenshot:
+<img width="1119" height="902" alt="image" src="https://github.com/user-attachments/assets/4b9bd359-7593-4224-957c-178bdf9d05a4" />
+
 ### Documentation for Phase 4 (Critical)
 **Report Section:**
 
