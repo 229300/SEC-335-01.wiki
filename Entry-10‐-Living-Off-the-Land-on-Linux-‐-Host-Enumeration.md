@@ -24,3 +24,28 @@
 * [T1049 - System Network Connections Discovery](https://attack.mitre.org/techniques/T1049/)
 * [T1016 - System Network Configuration Discovery](https://attack.mitre.org/techniques/T1016/)
 * [T1059.004 - Command and Scripting Interpreter: Unix Shell](https://attack.mitre.org/techniques/T1059/004/)
+
+***
+
+### Task 1: Enumeration
+#### Objective: Use Linux LOLBins to enumerate host information. Save the output of each command to a separate file.
+
+#### Find the native Linux command to run each item below; some are likely tools you have already used in earlier labs. Run each command as your standard lab user. Redirect output to files in `/tmp/enumeration/` (create this folder if it doesn't exist). Save all the commands to a shell script (bash).
+
+
+| # | Commands | Description |
+|---|---|---|
+| 1 | id | Current user, groups, and privileges |
+| 2 | ps aux | Running processes |
+| 3 | sudo ss -tupna | Open network sockets and connections |
+| 4 | systemctl list-units --type=service --state=running | Running services |
+| 5 | cat /etc/passwd | All local user accounts |
+| 6 | cat /etc/group | All local groups |
+| 7 | members sudo | Users in the Administrators group |
+| 8 | ip a | Network configuration (IP, gateway, DNS) |
+| 9 | sudo firewall-cmd --list-all | Firewall policies |
+| 10 | ip neigh show | ARP table |
+| 11 | sudo smbstatus | SMB sessions |
+| 12 | uname -a | System information |
+
+1. 
