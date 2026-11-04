@@ -48,4 +48,14 @@
 | 11 | sudo smbstatus | SMB sessions |
 | 12 | uname -a | System information |
 
-1. 
+***
+
+1. The exact command you ran
+* `id`
+2. A screenshot of YOUR output (not copied from this document or the internet). It can be partial output.
+<img width="744" height="126" alt="image" src="https://github.com/user-attachments/assets/74e00f4e-f1c4-4fa9-a210-9d75d04953ea" />
+
+3. A paragraph explaining what the output reveals to an attacker, referencing specific fields from your actual output (hostname, IP addresses, usernames, group memberships, listening ports, etc.)
+* The `id` output reveal the username daniel and the hostname kali, telling an attacker the account to target and that the machine is a Kali Linux penetration-testing host. The uid=1001(daniel) and groups=1001(daniel),27(sudo),100(users) fields show this is a non-default account with sudo rights, so compromising it would lead directly to root access via its password or a misconfigured sudo rule.
+4. The MITRE ATT&CK technique ID
+* 
